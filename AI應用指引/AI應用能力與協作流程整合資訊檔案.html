@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 應用能力與協作流程整合資訊檔案</title>
+<style>
+  :root{
+    --bg:#f4f6fb;
+    --surface:#ffffff;
+    --primary:#4f46e5;
+    --primary-soft:#eef2ff;
+    --accent:#0ea5e9;
+    --text:#1e293b;
+    --muted:#64748b;
+    --border:#e6eaf1;
+    --head:#f1f5f9;
+    --shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.04);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:24px}
+  body{
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    background:var(--bg);color:var(--text);line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* Layout */
+  .layout{display:flex;max-width:1320px;margin:0 auto;gap:32px;padding:32px 28px 80px}
+  .sidebar{width:250px;flex:0 0 250px;position:sticky;top:32px;align-self:flex-start;max-height:calc(100vh - 64px);overflow:auto}
+  .main{flex:1;min-width:0}
+
+  /* Brand / title in sidebar */
+  .brand{padding:4px 8px 18px;border-bottom:1px solid var(--border);margin-bottom:14px}
+  .brand .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));margin-right:8px;vertical-align:middle}
+  .brand strong{font-size:15px;letter-spacing:.02em}
+  .brand small{display:block;color:var(--muted);font-size:11px;margin-top:6px;letter-spacing:.08em}
+
+  .toc-title{font-size:11px;color:var(--muted);letter-spacing:.14em;font-weight:700;margin:6px 8px 10px}
+  .toc a{
+    display:block;padding:8px 12px;margin:2px 0;border-radius:9px;
+    color:var(--muted);text-decoration:none;font-size:13px;line-height:1.5;
+    border-left:3px solid transparent;transition:.18s;
+  }
+  .toc a:hover{background:var(--primary-soft);color:var(--primary)}
+  .toc a.active{background:var(--primary-soft);color:var(--primary);font-weight:700;border-left-color:var(--primary)}
+  .toc a .num{display:inline-block;width:20px;color:var(--accent);font-variant-numeric:tabular-nums}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,#4f46e5 0%,#6366f1 45%,#0ea5e9 100%);
+    color:#fff;border-radius:20px;padding:38px 40px 34px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+  }
+  .hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.10)}
+  .hero .kicker{font-size:12px;letter-spacing:.2em;opacity:.85;font-weight:600}
+  .hero h1{font-size:28px;line-height:1.35;margin:10px 0 14px;font-weight:800}
+  .hero p{font-size:13.5px;line-height:1.85;opacity:.94;max-width:680px;background:rgba(255,255,255,.12);padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.18)}
+  .hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .hero-meta span{font-size:12px;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.2)}
+
+  /* Section cards */
+  .section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 32px;margin-top:22px}
+  .section > h2{
+    font-size:20px;display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:14px;
+    border-bottom:2px solid var(--primary-soft);
+  }
+  .section > h2 .badge{
+    display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;flex:0 0 32px;
+    background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border-radius:9px;font-size:15px;font-weight:800;
+  }
+  h3{font-size:15.5px;color:var(--primary);margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+  h3::before{content:"";width:4px;height:16px;background:var(--accent);border-radius:2px}
+  h3:first-of-type{margin-top:4px}
+  p{font-size:14px;margin:8px 0}
+  strong{color:#0f172a}
+  .muted{color:var(--muted);font-size:12.5px}
+
+  /* Lists */
+  ul,ol{margin:8px 0 8px 4px;padding-left:22px}
+  li{font-size:14px;margin:7px 0;padding-left:2px}
+  li::marker{color:var(--primary);font-weight:700}
+  ul.clean{list-style:none;padding-left:0}
+  ul.clean li{position:relative;padding-left:26px;margin:10px 0}
+  ul.clean li::before{content:"";position:absolute;left:4px;top:11px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent))}
+
+  /* Key points grid */
+  .points{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin-top:8px}
+  .point{display:flex;gap:12px;background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:14px 16px;font-size:13.5px;line-height:1.75;transition:.18s}
+  .point:hover{border-color:#c7d2fe;transform:translateY(-2px)}
+  .point .n{flex:0 0 26px;height:26px;border-radius:8px;background:var(--primary-soft);color:var(--primary);font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+
+  /* Tables */
+  .table-wrap{overflow-x:auto;margin:12px 0 4px;border:1px solid var(--border);border-radius:11px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+  thead th{background:var(--head);color:#334155;text-align:left;font-weight:700;padding:12px 15px;white-space:nowrap;border-bottom:2px solid var(--border);font-size:13px}
+  tbody td{padding:11px 15px;border-bottom:1px solid var(--border);vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#fafbfe}
+  tbody tr:hover{background:var(--primary-soft)}
+  td:first-child{font-weight:600;color:#0f172a;white-space:nowrap}
+  .tag{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:20px;background:var(--primary-soft);color:var(--primary);font-weight:700;margin:1px 2px 1px 0}
+  .tag.g{background:#dcfce7;color:#15803d}
+  .tag.a{background:#fef3c7;color:#b45309}
+
+  /* Callout */
+  .note{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:9px;padding:12px 16px;font-size:13px;color:#7c5312;margin:12px 0}
+  .note.blue{background:#eff6ff;border-color:#bfdbfe;border-left-color:#3b82f6;color:#1e40af}
+  .note.green{background:#f0fdf4;border-color:#bbf7d0;border-left-color:#22c55e;color:#166534}
+
+  /* Framework chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  .chip{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:7px 13px;font-size:12.5px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+  .chip b{color:var(--primary)}
+
+  /* Numbered requirement list */
+  .req{counter-reset:req;list-style:none;padding-left:0;margin-left:0;display:grid;gap:7px}
+  .req li{counter-increment:req;position:relative;padding:9px 12px 9px 46px;background:var(--bg);border:1px solid var(--border);border-radius:9px;font-size:13.5px}
+  .req li::before{content:counter(req);position:absolute;left:12px;top:9px;width:24px;height:24px;background:var(--primary-soft);color:var(--primary);border-radius:7px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+
+  .gate{display:flex;gap:12px;align-items:flex-start;margin:9px 0;font-size:13.5px}
+  .gate .g{flex:0 0 28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+
+  /* Footer + floating buttons */
+  .footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px;padding-top:18px;border-top:1px solid var(--border)}
+  .fabs{position:fixed;right:24px;bottom:24px;display:flex;flex-direction:column;gap:10px;z-index:50}
+  .fab{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--primary);box-shadow:var(--shadow);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:.18s}
+  .fab:hover{background:var(--primary);color:#fff;transform:translateY(-2px)}
+
+  /* Responsive */
+  @media(max-width:900px){
+    .layout{flex-direction:column;padding:18px 16px 60px}
+    .sidebar{width:100%;flex:auto;position:static;max-height:none}
+    .toc{display:flex;flex-wrap:wrap;gap:4px}
+    .toc a{padding:5px 10px;font-size:12px;border-left:none;border:1px solid var(--border)}
+    .brand{margin-bottom:10px;padding-bottom:10px}
+    .hero{padding:26px 22px}
+    .hero h1{font-size:22px}
+    .section{padding:22px 18px}
+  }
+  @media print{
+    .sidebar,.fabs{display:none}
+    .layout{padding:0;max-width:none}
+    .section,.hero{box-shadow:none;break-inside:avoid}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <strong><span class="dot"></span>整合資訊檔案</strong>
+      <small>AI 應用能力 × 協作流程</small>
+    </div>
+    <div class="toc-title">目錄導覽</div>
+    <nav class="toc">
+      <a href="#summary"><span class="num">01</span>重點整理</a>
+      <a href="#s2"><span class="num">02</span>已確認資訊整合</a>
+      <a href="#s3"><span class="num">03</span>需求與限制</a>
+      <a href="#s4"><span class="num">04</span>UNESCO 框架</a>
+    </nav>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+
+    <header class="hero">
+      <div class="kicker">CONSOLIDATED INFO BRIEF</div>
+      <h1>AI 應用能力與協作流程<br>整合資訊檔案</h1>
+      <p>本檔案依據截至目前為止的完整對話紀錄整理。僅收錄對話中已明確確認之需求、內容、限制與語言偏好；未納入仍待確認、推測、假設或無法由對話驗證之資訊。</p>
+      <div class="hero-meta">
+        <span>中文繁體</span>
+        <span>免費版優先</span>
+        <span>不需程式碼</span>
+        <span>誠實中肯</span>
+      </div>
+    </header>
+
+    <!-- ============ 01 重點整理 ============ -->
+    <section class="section" id="summary">
+      <h2><span class="badge">一</span>重點整理</h2>
+      <div class="points">
+        <div class="point"><span class="n">1</span><div>AI 應用涵蓋<b>七類場景</b>：資訊搜尋與分析萃取、檔案範本與客製化計畫生成、UI 設計與開發思路、圖片生成、文字轉語音、文字檔案優化、Prompt 產生；另知道 AI 影片生成工具但未嘗試。</div></div>
+        <div class="point"><span class="n">2</span><div>明確要求回答保持<b>誠實、中肯</b>，不接受迎合式說法。</div></div>
+        <div class="point"><span class="n">3</span><div>現行做法為「依模型特性分工、人工整合回覆後再深入分析」，此模式已被確認為<b>進階使用者層級</b>。</div></div>
+        <div class="point"><span class="n">4</span><div>免費 ChatBot 環境下的「串聯」實為<b>人工複製貼上</b>，不存在自動搬運機制。</div></div>
+        <div class="point"><span class="n">5</span><div>n8n 軟體免費但 AI API 須付費且需自行架設；<b>Coze（扣子）</b>在免費額度內可全自動串聯且模型內建。</div></div>
+        <div class="point"><span class="n">6</span><div>要求方案<b>以免費版可達成為優先</b>，且<b>不需程式碼片段</b>。</div></div>
+        <div class="point"><span class="n">7</span><div>最終要求建立「何時使用串聯流程、何時單一 ChatBot 已足夠」的<b>判斷框架</b>，以避免過度設計。</div></div>
+        <div class="point"><span class="n">8</span><div>語言偏好：<b>中文繁體</b>。</div></div>
+      </div>
+    </section>
+
+    <!-- ============ 02 已確認資訊整合 ============ -->
+    <section class="section" id="s2">
+      <h2><span class="badge">二</span>已確認資訊整合</h2>
+
+      <h3>2.1 能力定位</h3>
+      <p>被定位為「<strong>進階使用者（L3）</strong>」，依據為自述的應用場景與對 AI 局限的觀察：</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>已確認優勢</th><th>已確認缺口</th></tr></thead>
+        <tbody>
+          <tr><td>工具視野廣泛，知道不同任務用不同工具</td><td>流程尚未系統化</td></tr>
+          <tr><td>對 AI 局限有實踐後的真實判斷（如程式庫即時更新不足、常引用已棄用程式庫）</td><td>部分工具「知道但未做過」</td></tr>
+          <tr><td>具 Prompt 元認知（會用 AI 協助產生 Prompt／任務指令）</td><td class="muted">—</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>2.2 AI 串聯流程架構（五節點）</h3>
+      <p>對話中確立的流程，以「<strong>研究簡報</strong>」為情境：</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>節點</th><th>角色</th><th>工具</th><th>職責</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>蒐集者 A／B</td><td><span class="tag">Gemini</span><span class="tag">Perplexity（併行）</span></td><td>分別負責廣泛即時搜尋與可追溯權威來源</td></tr>
+          <tr><td>2</td><td>驗證者</td><td><span class="tag">Claude</span></td><td>比對多來源：去重、標記一致／分歧／待驗證</td></tr>
+          <tr><td>3</td><td>分析者 A／B</td><td><span class="tag">Claude</span><span class="tag">ChatGPT（併行）</span></td><td>分別從邏輯推理與創意延伸角度分析同一份資料</td></tr>
+          <tr><td>4</td><td>整合者</td><td><span class="tag">Claude</span></td><td>融合兩份分析、處理矛盾、產生統一結論</td></tr>
+          <tr><td>5</td><td>品質官</td><td><span class="tag">ChatGPT</span></td><td>邏輯一致性檢查、事实核查標記、格式歸一化</td></tr>
+          <tr><td>人工檢查點</td><td>—</td><td><span class="tag g">你</span></td><td>僅審查「待核查項」與最終結論</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>2.3 結構化交接格式</h3>
+      <div class="note blue">每個節點輸出固定攜帶：<b>資訊內容、來源標記、待驗證項、一致性標記、傳遞下游注意事項</b>，使下游工具無需自行理解上游的自由文字。</div>
+
+      <h3>2.4 與現行做法的差異與瓶頸</h3>
+      <p>對話中確認現行做法的三個<strong>結構性瓶頸</strong>：</p>
+      <ul class="clean">
+        <li>回覆整合的認知負荷（人工拼合造成資訊損耗）</li>
+        <li>分工判斷非標準化（每次重新決策）</li>
+        <li>缺少品質回饋 Closed Loop（相同錯誤反覆發生）</li>
+      </ul>
+      <div class="note green"><b>優化方向：</b>分工依據改為標準化矩陣、整合改為專用節點、品質管理嵌入檢查條件。</div>
+
+      <h3>2.5 工具分工原則</h3>
+      <p>採「<strong>能力角色</strong>」而非「工具名稱」分工：蒐集者 A／B、驗證者、分析者 A／B、整合者、品質官。簡單任務可省略部分角色。</p>
+
+      <h3>2.6 自動化現況認知</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>工具</th><th>對話中確認的結論</th></tr></thead>
+        <tbody>
+          <tr><td>免費 ChatBot</td><td>無自動搬運，靠人工複製貼上</td></tr>
+          <tr><td>n8n</td><td>自托管版軟體免費且無執行次數限制，但 AI API 須自付費用、需自行架設；雲端版無永久免費方案</td></tr>
+          <tr><td>Coze（扣子）</td><td>模型內建、無須自備 API；每日登入發送積分，個人版積分用完即停止服務而不倒扣</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>2.7 Prompt 庫設計</h3>
+      <ul class="clean">
+        <li><b>七類分類：</b>資訊搜尋、分析萃取、內容生成、格式轉換、多媒體、元 Prompt、品質控制</li>
+        <li><b>命名規範：</b><code>[分類代碼]-[場景簡稱]-v[版本號]</code></li>
+        <li><b>版本控管與迭代機制</b></li>
+        <li><b>存放位置推薦：</b><span class="tag">Notion 為主力</span><span class="tag">本機 markdown 為備份</span><span class="tag">Git 補充技術型 Prompt</span></li>
+      </ul>
+
+      <h3>2.8 判斷框架（何時串聯／何時單一）</h3>
+      <p><strong>三道閘門：</strong></p>
+      <div class="gate"><span class="g">①</span><span>一句話可說清且無須對外搜尋 → <b>單一</b></span></div>
+      <div class="gate"><span class="g">②</span><span>所有資料已在手 → <b>單一</b></span></div>
+      <div class="gate"><span class="g">③</span><span>符合每週執行／錯誤代價高／需多元視角任一 → <b>串聯</b></span></div>
+
+      <p style="margin-top:16px"><strong>快速檢查清單：</strong>七題，依「是」的數量分為<b>單一、精簡串聯、標準串聯、完整串聯</b>四級。</p>
+
+      <p style="margin-top:16px"><strong>場景對應結論：</strong></p>
+      <div class="chips">
+        <span class="chip">適合<b>串聯</b>：資訊搜尋分析、客製化學習計畫、客製化旅遊計畫</span>
+      </div>
+      <div class="chips">
+        <span class="chip">適合<b>單一／專用工具</b>：檔案範本、UI 設計思路、開發思路、文字優化、Prompt 產生、圖片生成、語音轉換、影片生成</span>
+      </div>
+
+      <p style="margin-top:16px"><strong>常見誤用：</strong></p>
+      <ul class="clean">
+        <li>為串聯而串聯</li><li>多模型但相同 Prompt</li><li>一次性任務投資流程</li><li>混淆多輪追問與多工具串聯</li>
+      </ul>
+
+      <h3>2.9 評估指標項目</h3>
+      <p class="muted">對話中確認追蹤的指標（未提供實測數值）：</p>
+      <div class="chips">
+        <span class="chip">總耗時</span><span class="chip">人工介入次數</span><span class="chip">來源數量</span>
+        <span class="chip">資訊準確率</span><span class="chip">矛盾偵測數</span><span class="chip">矛盾解決率</span><span class="chip">品質檢查覆蓋率</span>
+      </div>
+    </section>
+
+    <!-- ============ 03 需求與限制 ============ -->
+    <section class="section" id="s3">
+      <h2><span class="badge">三</span>已確認需求與限制</h2>
+
+      <h3>3.1 需求（依對話提出順序）</h3>
+      <ol class="req">
+        <li>了解自身 AI 應用能力所處水準，並獲悉應嘗試的方向與更有效辦公的方式。</li>
+        <li>確認多步驟工作流是否等同於將多個任務置於同一指令一次完成。</li>
+        <li>取得完整行動方案，包含應用情境、流程拆解、節點輸入輸出、錯誤處理、人工檢查點、效率指標、限制與成本風險。</li>
+        <li>建立 Prompt 庫，包含分類、命名、版本控管、重用與迭代機制，並比較存放位置適用性。</li>
+        <li>定義 AI 應用能力梯級數量、各級特徵、評量標準與升級條件，並規劃升級目標。</li>
+        <li>在既有分工做法基礎上取得更優質方案，說明差異、適用場景、各模型分工、節點、整合分析方法、預期效益與評估指標，避免重複既有內容。</li>
+        <li>按流程順序具體說明各階段工具、串接方式、資料流動、角色能力與工具對應理由、職責與輸出，並解釋不熟悉術語。</li>
+        <li>確認串聯的實際執行機制。</li>
+        <li>確認 n8n 類工具在免費版下是否可實現全自動，以及其與人工搬運的品質差異。</li>
+        <li>尋找類似 n8n 但可免費使用的全自動工具。</li>
+        <li>建立判斷框架，明確何時使用串聯流程、何時單一 ChatBot 已足夠，並提供判斷規則、檢查清單與常見誤用情境。</li>
+        <li>分析完整對話紀錄，提煉核心資訊與需求，排除無效、重複、錯誤與無關內容。</li>
+        <li>產出本整合資訊檔案，僅保留已確認內容，包含必要的 UNESCO 框架說明。</li>
+      </ol>
+
+      <h3>3.2 限制與表達偏好</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>類別</th><th>已確認內容</th></tr></thead>
+        <tbody>
+          <tr><td>成本</td><td>免費版可達成為優先</td></tr>
+          <tr><td>格式</td><td>使用表格與條列呈現；不需要程式碼片段</td></tr>
+          <tr><td>內容要求</td><td>誠實、中肯；避免重複既有報告內容；避免只做工作方式比較或只列分工矩陣</td></tr>
+          <tr><td>本次檔案要求</td><td>排除仍待確認、猜測、假設、無法驗證或無關資訊；不補充未經確認之事實、建議或結論；不加入追問</td></tr>
+          <tr><td>語言</td><td>中文繁體</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ============ 04 UNESCO ============ -->
+    <section class="section" id="s4">
+      <h2><span class="badge">四</span>UNESCO 框架說明及其與需求的關聯</h2>
+
+      <h3>4.1 框架內容（對話中已確認部分）</h3>
+      <p>UNESCO 於 <strong>2024 年 9 月</strong>發布《學生人工智慧能力框架》（AI competency framework for students）。框架包含：</p>
+      <ul class="clean">
+        <li><b>四個能力層面：</b>以人為本的人工智慧觀念、人工智慧倫理、人工智慧技術與應用、人工智慧系統設計。</li>
+        <li><b>十二種能力</b>，分布於上述四個層面。</li>
+        <li><b>三個進階等級：</b>理解、應用、創造。</li>
+      </ul>
+
+      <h3>4.2 與已確認需求的關聯</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>關聯點</th><th>說明</th></tr></thead>
+        <tbody>
+          <tr><td>對應需求 5</td><td>要求定義能力梯級數量、各級特徵、評量標準與升級條件。對話中以此框架的三個進階等級（理解、應用、創造）為基礎，擴展為五級架構：接觸者、使用者、進階使用者、整合者、創造者。</td></tr>
+          <tr><td>對應需求 1</td><td>要求評估自身所處水準。五級架構中的 L3「進階使用者」即為對話中對你目前的定位，L4「整合者」與 L5「創造者」為已规划的升級目標。</td></tr>
+          <tr><td>範圍界定</td><td>本檔案僅採用對話中已引用之《學生人工智慧能力框架》內容；未引用其他 UNESCO 框架或補充未於對話中確認的細節。</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <div class="footer">本頁面由原始 Markdown 資訊檔案轉換排版 · 內容忠於原文，僅優化閱覽體驗</div>
+  </main>
+</div>
+
+<!-- Floating buttons -->
+<div class="fabs">
+  <button class="fab" id="printBtn" title="列印／存為 PDF">⎙</button>
+  <button class="fab" id="topBtn" title="返回頂部">↑</button>
+</div>
+
+<script>
+  // Smooth active-state highlight for TOC
+  const links = [...document.querySelectorAll('.toc a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        links.forEach(l => l.classList.remove('active'));
+        const link = links.find(l => l.getAttribute('href') === '#' + e.target.id);
+        if(link) link.classList.add('active');
+      }
+    });
+  }, {rootMargin:'-15% 0px -75% 0px', threshold:0});
+  sections.forEach(s => obs.observe(s));
+
+  document.getElementById('topBtn').addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+</script>
+</body>
+</html>
