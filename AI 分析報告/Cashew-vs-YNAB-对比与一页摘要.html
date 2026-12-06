@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cashew vs YNAB｜决策对比表与一页摘要</title>
+<style>
+  :root{
+    --ink:#1b222b; --sub:#5b6675; --line:#dce2e8; --soft:#f4f7f9;
+    --c:#0f766e; --c-bg:#e8f4f2; --y:#1d4ed8; --y-bg:#eaf0fe;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:#eef1f4; color:var(--ink);
+    font-family:-apple-system,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    font-size:9.6pt; line-height:1.5;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  .sheet{
+    width:210mm; min-height:297mm; margin:16px auto; padding:12mm 13mm 10mm;
+    background:#fff; box-shadow:0 2px 18px rgba(20,30,45,.12);
+  }
+  .no-print{text-align:right;margin-bottom:5px}
+  .no-print button{font:inherit;font-size:8.6pt;padding:4px 12px;border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:6px;cursor:pointer}
+  .eyebrow{font-size:8pt;letter-spacing:.14em;color:var(--sub);text-transform:uppercase}
+  h1{font-size:21pt;line-height:1.15;margin:2px 0 3px;font-weight:600;letter-spacing:-.02em}
+  h1 .vs{color:var(--sub);font-weight:400;font-size:14pt}
+  .sub{font-size:8.8pt;color:var(--sub);margin:0}
+  .head{border-bottom:2px solid var(--ink);padding-bottom:7px}
+  .verdict{background:var(--soft);border-left:3px solid var(--ink);padding:7px 10px;margin:9px 0 8px;font-size:9.2pt}
+  .verdict b{font-weight:600}
+  .verdict em{font-style:normal;color:var(--c);font-weight:600}
+  .pick{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:9px}
+  .pick-col{border:1px solid var(--line);border-radius:6px;padding:8px 10px 7px}
+  .pick-col.a{background:var(--c-bg);border-color:#b9ded8}
+  .pick-col.b{background:var(--y-bg);border-color:#c6d6fb}
+  .pick-col h2{font-size:10pt;margin:0 0 5px;font-weight:600}
+  .pick-col.a h2{color:var(--c)}
+  .pick-col.b h2{color:var(--y)}
+  .pick-col h2 span{font-weight:400;font-size:8.2pt;color:var(--sub);margin-left:5px}
+  ul.picklist{list-style:none;margin:0;padding:0}
+  ul.picklist li{padding:1.5px 0;font-size:8.8pt}
+  .cb{display:inline-block;width:9px;height:9px;border:1px solid var(--sub);border-radius:2px;margin-right:6px;vertical-align:middle;background:#fff}
+  .cost{font-size:8.2pt;color:var(--sub);margin:5px 0 0;padding-top:4px;border-top:1px dashed var(--line)}
+  h3.sec{font-size:10.5pt;margin:10px 0 5px;font-weight:600}
+  h3.sec small{font-weight:400;font-size:8.2pt;color:var(--sub);margin-left:6px}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  col.c1{width:14%} col.c2{width:34%} col.c3{width:34%} col.c4{width:18%}
+  th{background:var(--soft);font-size:8.5pt;font-weight:600;text-align:left;padding:5px 7px;border-bottom:1px solid var(--line)}
+  th.a{color:var(--c)} th.b{color:var(--y)}
+  td{font-size:8.5pt;padding:4px 7px;border-bottom:.5px solid var(--line);vertical-align:top;line-height:1.42}
+  td:first-child{font-weight:600;color:var(--ink)}
+  td.judge{font-size:8.2pt;color:var(--sub)}
+  td.judge b{color:var(--ink);font-weight:600}
+  .brief{border-top:2px solid var(--ink);padding-top:7px;margin-top:9px}
+  .brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px 16px}
+  .brief-grid h4{font-size:9pt;margin:0 0 3px;font-weight:600}
+  .brief-grid p,.brief-grid ul{font-size:8.6pt;margin:0;color:#33404e;line-height:1.48}
+  .brief-grid ul{padding-left:14px}
+  .brief-grid li{padding:1px 0}
+  .flag{background:#fff5e6;border:1px solid #f0d9a8;border-radius:5px;padding:6px 9px;margin-top:7px;font-size:8.7pt}
+  .flag b{color:#8a5a00}
+  .foot{margin-top:8px;padding-top:5px;border-top:.5px solid var(--line);font-size:7.7pt;color:var(--sub);line-height:1.4}
+  @page{size:A4;margin:0}
+  @media print{
+    body{background:#fff}
+    .sheet{width:210mm;min-height:0;margin:0;padding:11mm 12mm 9mm;box-shadow:none}
+    .no-print{display:none}
+    table,.brief,.pick,.verdict{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="no-print"><button onclick="window.print()">打印 / 另存 PDF</button></div>
+
+  <div class="head">
+    <div class="eyebrow">选工具 · 决策备忘</div>
+    <h1>Cashew <span class="vs">vs</span> YNAB</h1>
+    <p class="sub">决策对比表 ＋ 一页摘要　|　资料核对至 2026-12-06　|　价格以美区挂牌为准</p>
+  </div>
+
+  <div class="verdict">
+    <b>一句话结论：</b>Cashew 是「隐私优先、预算弹性最强、全程手动」的开源记账工具；YNAB 是「方法论驱动、可自动同步、按年付费」的行为改变系统。差别不在功能多寡，而在<em>你愿意拿什么去换什么</em>：Cashew 用「每笔自己记」换数据主权与零成本，YNAB 用「年费＋学习曲线」换自动化与纪律。
+  </div>
+
+  <div class="pick">
+    <div class="pick-col a">
+      <h2>选 Cashew，勾选 ≥3 项 <span>免费 · 本机 · 弹性</span></h2>
+      <ul class="picklist">
+        <li><span class="cb"></span>不愿把财务资料放到别人云端</li>
+        <li><span class="cb"></span>不想付订阅费，或只想一次买断</li>
+        <li><span class="cb"></span>有外币账户、跨境消费或旅行预算</li>
+        <li><span class="cb"></span>需要非月度预算（周预算、专案、旅行）</li>
+        <li><span class="cb"></span>要记朋友间的代垫、借入借出</li>
+        <li><span class="cb"></span>愿意每天花 3 分钟手动补登</li>
+      </ul>
+      <p class="cost">代价：没有银行自动同步、没有语音／扫收据；共用预算要共用一个 Google 账号。</p>
+    </div>
+    <div class="pick-col b">
+      <h2>选 YNAB，勾选 ≥3 项 <span>订阅 · 云端 · 方法论</span></h2>
+      <ul class="picklist">
+        <li><span class="cb"></span>想被一套方法逼着改变花钱习惯</li>
+        <li><span class="cb"></span>银行交易要自动流进来，不想手打</li>
+        <li><span class="cb"></span>正在还卡债／贷款，需要偿债规划</li>
+        <li><span class="cb"></span>与伴侣或家人共用同一份预算</li>
+        <li><span class="cb"></span>主要在美加，银行可被 Direct Import 覆盖</li>
+        <li><span class="cb"></span>愿意付 $109/年并每周检视一次</li>
+      </ul>
+      <p class="cost">代价：无永久免费版、学习曲线约 2–4 周、每个预算只能单一货币、投资追踪薄弱。</p>
+    </div>
+  </div>
+
+  <h3 class="sec">一、决策对比表 <small>右栏直接给判断，可照着勾</small></h3>
+  <table>
+    <colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>
+    <thead>
+      <tr><th>维度</th><th class="a">Cashew</th><th class="b">YNAB</th><th>怎么选</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>核心定位</td><td>开源手动记账＋弹性预算；回答「钱花到哪去了」</td><td>零基预算方法论（四规则、给每块钱一份工作）；回答「这笔钱该做什么」</td><td class="judge">想<b>看清</b>→C；想<b>改变</b>→Y</td></tr>
+      <tr><td>价格</td><td>免费；Pro $1.49/月、$11.99/年、$19.99 买断（iOS／Android 分开买，网页版不支持 Pro）</td><td>$14.99/月或 $109/年（≈$9.08/月），税另计；无免费版</td><td class="judge">预算敏感→<b>C</b></td></tr>
+      <tr><td>免费/试用</td><td>免费版可长期用，功能大体完整</td><td>34 天全功能试用（官网免信用卡）；学生 .edu 可免费一年</td><td class="judge">想零成本长试→C</td></tr>
+      <tr><td>账号</td><td>不需要注册</td><td>必须注册云端账号</td><td class="judge">抗拒交资料→<b>C</b></td></tr>
+      <tr><td>数据存放</td><td>装置本机 SQL；开发者不营运服务器、无存取权</td><td>厂商云端（加密、2FA、SOC 2 Type II 认证）</td><td class="judge">数据主权→C；即时多端→Y</td></tr>
+      <tr><td>开源/隐私</td><td>GPL-3.0 源码公开可稽核；无广告、无分析、无追踪器</td><td>闭源；无广告、不卖数据给广告商，但帐务存于云端</td><td class="judge">要可验证→<b>C</b></td></tr>
+      <tr><td>银行同步</td><td>无，官方明确表示不做</td><td>Direct Import（Plaid／MX）：美加最完整，英国部分；欧盟、港台及亚洲多需手动汇入</td><td class="judge">自动是刚需→Y；<b>在港台→两者都得手动</b></td></tr>
+      <tr><td>记帐输入</td><td>全手动；CSV／Google Sheets 汇入；iOS 捷径、App Links 预填（beta）</td><td>自动导入＋手动＋QFX／OFX／CSV 汇入（仅网页／iPad）；交易可附收据照片</td><td class="judge">怕手打→<b>Y</b></td></tr>
+      <tr><td>预算模型</td><td>任意周期（日／周／月／年／自订区间）＋分类上限＋指定交易计入＋历期比较＋Goals</td><td>零基信封，只分配「现有」的钱；超支须从别类挪钱；Targets、Age of Money</td><td class="judge">旅行/专案预算→C；<b>月度纪律→Y</b></td></tr>
+      <tr><td>目标与债务</td><td>Goals、长期贷款、借入／借出、订阅／周期／待付款等交易类型</td><td>Targets、贷款计算器、信用卡流、对帐、偿债规划</td><td class="judge">要还债→Y；记人际借贷→<b>C</b></td></tr>
+      <tr><td>多币别</td><td>多账户多币别，即时汇率换算、转帐、余额校正</td><td>每个预算（plan）单一货币、不换算；官方建议「一币一预算」，无合并视图</td><td class="judge">外币/跨境→<b>C 明显占优</b></td></tr>
+      <tr><td>报表与净值</td><td>饼图／长条／折线、支出摘要、可自订净值纳入哪些账户</td><td>支出与净值报告、Age of Money；投资仅手动余额，无持仓／绩效分析</td><td class="judge">要投资分析→两者都不足</td></tr>
+      <tr><td>平台</td><td>Android／iPhone／iPad／Web PWA</td><td>Web／iPhone／iPad／Android／Apple Watch；另有 API 与 MCP</td><td class="judge">要 Watch／API→Y</td></tr>
+      <tr><td>同步与共用</td><td>用「自己的」Google Drive 同步或本机备份；共用须共用一个 Google 账号</td><td>云端即时同步；一份订阅最多 6 人共享（YNAB Together）</td><td class="judge">家庭/情侣→<b>Y 明显占优</b></td></tr>
+      <tr><td>数据可携</td><td>CSV 汇出／汇入、Google Sheets 汇入，随时可搬走</td><td>档案汇入与 API 可用，但整体绑在厂商生态</td><td class="judge">怕被绑住→<b>C</b></td></tr>
+      <tr><td>学习/维护</td><td>上手快，但每笔要自己记；建议每天固定 3 分钟补登</td><td>学习曲线陡（约 2–4 周），每周需 15–30 分钟主动检视与对帐</td><td class="judge">想轻量→C；肯投入→Y</td></tr>
+      <tr><td>中文与在地</td><td>社群翻译含中文；不绑银行，任何地区都能用</td><td>界面以英文为主；Direct Import 以美加为主，港台／亚洲银行多需手动</td><td class="judge"><b>在港台→C 更省心</b></td></tr>
+    </tbody>
+  </table>
+
+  <div class="brief">
+    <h3 class="sec" style="margin-top:0">二、一页摘要 <small>只看这段也够做决定</small></h3>
+    <div class="brief-grid">
+      <div>
+        <h4>三个根本差异</h4>
+        <ul>
+          <li><b>资料归谁</b>：Cashew 只在你手机里，YNAB 在厂商云端。</li>
+          <li><b>动力从哪来</b>：Cashew 靠你自己记；YNAB 靠方法论＋自动导入。</li>
+          <li><b>钱怎么付</b>：Cashew 免费／一次买断；YNAB 持续订阅，停付就停用。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>成本换算（以美区挂牌）</h4>
+        <p>YNAB $109/年 ≈ Cashew Pro 买断 $19.99 的 <b>5.5 倍</b>；用三年是 $327，而 Cashew 免费版已能覆盖多数需求、买断也仅约 $20（双平台则约 $40）。反过来说，YNAB 卖的不是软件，是「四规则＋工作坊＋社群＋6 人共享」这套行为改变服务。</p>
+      </div>
+      <div>
+        <h4>各自的坑（先认清再选）</h4>
+        <ul>
+          <li>Cashew：全手动是最大摩擦；单一开发者维护；同步 6.x 与 5.x 不相容；不原生支援一交易拆多分类；共用预算弱。</li>
+          <li>YNAB：前两周最容易放弃；银行同步会延迟 24–72 小时且常断线；一预算一货币；无投资组合追踪；无中文完整界面。</li>
+        </ul>
+      </div>
+      <div>
+        <h4>建议的两步走</h4>
+        <ul>
+          <li><b>第 1 步</b>：先装 Cashew（零成本），把最近一周交易手动记完，确认自己受不受得了手动。</li>
+          <li><b>第 2 步</b>：若嫌手打，再开 YNAB 34 天试用，跑完一个完整薪资周期，重点测你的银行能不能自动同步。</li>
+          <li>受不了手动＋银行可同步 → YNAB；不介意手动或银行同步不到 → Cashew。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flag"><b>给港台／亚洲用户的特别提醒：</b>YNAB 的 Direct Import 主要覆盖美加（英国部分），港台与多数亚洲银行并不在支援范围内，等于「付了年费，仍要手动汇入 CSV」——它最大的优势在这里会打折。若你本就愿意手动记，Cashew 反而不受影响，还多了多币别与零成本；若你要的是「被方法论逼着存钱、还债」，那 YNAB 的价值仍然成立，只是要把它当作买一套课程，而不是买自动同步。</div>
+  </div>
+
+  <div class="foot">
+    资料来源：Cashew 官方 GitHub README、官方 FAQ 与隐私政策（2026-01 更新）；YNAB 官方 pricing 与 features 页、YNAB 官方多币别指南；2026 年第三方评测（The Penny Hoarder、DollarScout、AlternativeTo 等）。<br>
+    注：Cashew 免费版与 Pro 的完整功能切分官方未公布对照表，FAQ 暗示「多组预算」属 Pro；价格为美区挂牌，可能随地区与时间变动，订阅前请以商店页面为准。本页为选型参考，非财务建议。
+  </div>
+
+</div>
+</body>
+</html>
