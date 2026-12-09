@@ -1,4 +1,4 @@
-# AI 分析報告
+# AI分析報告
 
 存放**已經做完調查、比較或評估，並形成結論**的文件。
 
@@ -42,8 +42,8 @@
 | `QA 團隊 AI 工具比較 免費版 vs. 訂閱版_Claude.md` | QA 工具永久免費版與訂閱版對照（價格查詢日 2026-11-30） |
 | `QA_AI_Tool_Selection_Report_2026-12-01_ChatGPT.docx` | QA 團隊 AI 工具選型報告 |
 | `QA 團隊 AI 工具導入評估與選型建議報告_Gemini.pdf` | QA 團隊導入評估與建議（3.2 MB） |
-| `QA工具选型指南.html` | 選型決策流程、工具速查表、場景範例、落地建議 |
-| `Cashew-vs-YNAB-对比与一页摘要.html` | 記帳工具 Cashew 與 YNAB 的決策對比與一頁摘要 |
+| `QA工具選型指南.html` | 選型決策流程、工具速查表、場景範例、落地建議 |
+| `Cashew-vs-YNAB-對比與一頁摘要.html` | 記帳工具 Cashew 與 YNAB 的決策對比與一頁摘要 |
 
 > `Cashew-vs-YNAB` 是本倉庫唯一的非 AI 主題檔案，屬個人工具選型參考，經確認後保留於本目錄。
 
