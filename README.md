@@ -16,7 +16,7 @@ Ai_resource/
 ├── .gitignore
 │
 │  【既有內容目錄】
-├── AI分析報告/               AI 工具評估、選型比較、分析報告（10 檔）
+├── AI分析報告/               AI 工具評估、選型比較、分析報告（12 檔）
 ├── AI應用指引/               AI 應用能力、協作流程、使用指引（5 檔）
 ├── AI檔案效果圖/             HTML 視覺稿與版面預覽（2 檔）
 ├── Antigravity_Usage/        /gh-sync 技能定義與自動化腳本
@@ -83,6 +83,13 @@ AI 工具的評估、比較與選型報告。詳見 [`AI分析報告/README.md`]
 
 > `Cashew-vs-YNAB` 是本倉庫唯一的非 AI 主題檔案，屬個人工具選型參考。
 
+### 模型選型（WorkBuddy）
+
+| 檔案 | 內容 |
+|---|---|
+| `WorkBuddy-Model-Selection-Guide.md` | WorkBuddy 內建模型使用指引／選型報告 v1.0（文字版，查證截止 2026-12-09）：兩層決策框架、十個考量維度、任務 × 檔位 × 最優／次選對照表、16 款模型速查、證據分級、操作 SOP 與來源清單 |
+| `WorkBuddy-Model-Selection-Guide.html` | 同一報告的排版版（含目錄與深色模式），可直接用瀏覽器開啟；兩者皆保留 |
+
 ### 開發流程與技術指引
 
 | 檔案 | 內容 |
@@ -137,7 +144,7 @@ Antigravity 環境的 `/gh-sync` 技能，用來把工作區產出與對話紀�
 
 **價格與規格**：報告中的工具價格、配額、功能可能已變動，特別是標註「待查證」的項目。訂閱或導入前請以官方頁面為準，查證紀錄可放 `參考資料/`。
 
-**容量**：目前兩個 PDF 合計約 5.1 MB，佔倉庫約 92% 體積。新增大型檔案前請先評估壓縮或外部存放。
+**容量**：目前兩個 PDF 合計約 5.1 MB，佔倉庫大部分體積（全庫約 5.6 MB，遠低於 GitHub 建議值）。新增大型檔案前請先評估壓縮或外部存放；單檔超過 100 MiB 會被 GitHub 拒絕推送。
 
 ---
 
@@ -148,5 +155,6 @@ Antigravity 環境的 `/gh-sync` 技能，用來把工作區產出與對話紀�
 | 2026-12-06 | 移除 6 個空白 `template.md` 佔位檔；上傳 2 個檔案至 `AI分析報告/`；移除與 `AI檔案效果圖/` 完全重複的 `AI生成工具/` 目錄；撰寫根 `README.md` |
 | 2026-12-09 | 為 4 個既有資料夾各補一份 `README.md`（用途／收什麼／不收什麼）；依現有檔案推測後續需求，預留 `Prompt庫/`、`參考資料/`、`素材/`、`歸檔/`、`tasks/` 五個目錄並各附說明；新增歸檔決策表與 `.gitignore` |
 | 2026-12-09 | **命名統一**：`AI 分析報告/` → `AI分析報告/`；`QA工具选型指南.html` → `QA工具選型指南.html`、`Cashew-vs-YNAB-对比与一页摘要.html` → `Cashew-vs-YNAB-對比與一頁摘要.html`；同步更新全部 README 的路徑引用，並覆核 5 個預留目錄的說明。備份標籤 `backup-before-naming-20261209` |
+| 2026-12-09 | 上傳 `WorkBuddy-Model-Selection-Guide.md` / `.html`（模型選型報告 v1.0，文字版＋排版版）至 `AI分析報告/`；同步更新根 README、該目錄 README 與 `參考資料/` 的說明。SHA-256 與來源逐一比對一致。備份標籤 `backup-before-upload-20261209` |
 
-每次整理前都會建立備份標籤（`backup-before-cleanup-20261206`、`backup-before-upload-20261206`、`backup-before-folder-readme-20261209`、`backup-before-naming-20261209`），可用 `git checkout <tag>` 還原。
+每次整理前都會建立備份標籤（`backup-before-cleanup-20261206`、`backup-before-upload-20261206`、`backup-before-folder-readme-20261209`、`backup-before-naming-20261209`、`backup-before-upload-20261209`），可用 `git checkout <tag>` 還原。

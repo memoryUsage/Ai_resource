@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy 模型使用指引報告</title>
+<style>
+:root{
+  --bg:#f6f7f9; --surface:#ffffff; --surface-2:#f0f2f5;
+  --text:#1b1f27; --muted:#5c6573; --border:#dfe4ea;
+  --accent:#1f5fd0; --accent-soft:#e9f0fd;
+  --teal:#0d7568; --teal-soft:#e4f2ef;
+  --amber:#9a5d00; --amber-soft:#fff2d9;
+  --purple:#6842b8; --purple-soft:#f0eafb;
+  --red:#ad2b22; --red-soft:#fdeae8;
+  --gray-soft:#eceff3;
+  --radius:12px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#14171c; --surface:#1c2027; --surface-2:#232830;
+    --text:#e8ecf2; --muted:#a0a9b7; --border:#333a45;
+    --accent:#7ba7f5; --accent-soft:#1c2c47;
+    --teal:#63c2b3; --teal-soft:#17362f;
+    --amber:#e0ac55; --amber-soft:#3a2c14;
+    --purple:#b69af0; --purple-soft:#2c2247;
+    --red:#f08b83; --red-soft:#3b1e1b;
+    --gray-soft:#262c35;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 80px}
+header.cover{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:36px 40px;margin-bottom:24px}
+.eyebrow{font-size:12px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;margin:0 0 12px}
+h1{font-size:30px;line-height:1.3;margin:0 0 14px;font-weight:650}
+.sub{font-size:16px;color:var(--muted);margin:0 0 24px;max-width:760px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;border-top:1px solid var(--border);padding-top:18px;
+  font-size:13px;color:var(--muted)}
+.meta b{color:var(--text);font-weight:600}
+.callout{background:var(--accent-soft);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;
+  padding:14px 18px;margin:20px 0;font-size:14px}
+.callout.warn{background:var(--amber-soft);border-left-color:var(--amber)}
+.callout.danger{background:var(--red-soft);border-left-color:var(--red)}
+nav.toc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:22px 28px;margin-bottom:28px}
+nav.toc h2{font-size:15px;margin:0 0 12px;font-weight:600}
+nav.toc ol{margin:0;padding-left:22px;columns:2;column-gap:36px;font-size:14px}
+nav.toc li{margin:4px 0;break-inside:avoid}
+nav.toc a{color:var(--accent);text-decoration:none}
+nav.toc a:hover{text-decoration:underline}
+section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px 32px;margin-bottom:20px;break-inside:avoid}
+h2{font-size:20px;margin:0 0 6px;font-weight:650;letter-spacing:.01em}
+h2 .num{color:var(--muted);font-weight:500;margin-right:10px;font-variant-numeric:tabular-nums}
+.lead{color:var(--muted);font-size:14px;margin:0 0 20px}
+h3{font-size:16px;margin:26px 0 10px;font-weight:600}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:6px 0}
+small{font-size:12.5px;color:var(--muted)}
+code{background:var(--surface-2);padding:1px 6px;border-radius:5px;font-size:13px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+a{color:var(--accent)}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:640px}
+th,td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--surface-2);font-weight:600;font-size:13px}
+tbody tr:nth-child(even){background:var(--surface-2)}
+td strong{font-weight:650}
+.tag{display:inline-block;font-size:11.5px;line-height:1.5;padding:1px 7px;border-radius:5px;
+  font-weight:600;white-space:nowrap;margin-right:3px;vertical-align:baseline}
+.t-real{background:var(--accent-soft);color:var(--accent)}
+.t-vendor{background:var(--amber-soft);color:var(--amber)}
+.t-infer{background:var(--purple-soft);color:var(--purple)}
+.t-measure{background:var(--gray-soft);color:var(--muted)}
+.t-unverified{background:var(--red-soft);color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.card{border:1px solid var(--border);border-radius:10px;padding:18px 20px;background:var(--surface-2)}
+.card.blue{background:var(--accent-soft);border-color:var(--accent)}
+.card.teal{background:var(--teal-soft);border-color:var(--teal)}
+.card h4{margin:0 0 10px;font-size:15px;font-weight:650}
+.card p,.card li{font-size:13.5px;margin:6px 0}
+.card ul{padding-left:20px}
+.vs{display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);
+  background:var(--surface);border:1px dashed var(--border);border-radius:8px;padding:8px;margin:0 0 14px}
+.flow{counter-reset:step;list-style:none;padding:0;margin:16px 0}
+.flow li{position:relative;padding:12px 16px 12px 52px;border:1px solid var(--border);
+  border-radius:9px;margin:10px 0;background:var(--surface-2);font-size:14px}
+.flow li::before{counter-increment:step;content:counter(step);position:absolute;left:14px;top:12px;
+  width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.src-list{font-size:13px}
+.src-list li{margin:8px 0;word-break:break-word}
+.src-list .host{color:var(--muted)}
+.excluded{color:var(--muted);text-decoration:line-through}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 0 0}
+@media (max-width:760px){
+  .grid2,.grid3{grid-template-columns:1fr}
+  nav.toc ol{columns:1}
+  header.cover,section{padding:22px 20px}
+  h1{font-size:24px}
+}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .wrap{max-width:none;padding:0}
+  section,header.cover,nav.toc{border:1px solid #ccc;break-inside:avoid;box-shadow:none}
+  a{color:inherit;text-decoration:none}
+  table{min-width:0;font-size:9.5pt}
+  th,td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="cover">
+  <p class="eyebrow">WorkBuddy · 內部使用指引</p>
+  <h1>WorkBuddy 模型使用指引報告</h1>
+  <p class="sub">以「任務範疇 → 考量維度 → 模型／檔位」為軸，說明如何在 WorkBuddy 提供的多個大模型之間做選擇；所有理據均先經來源有效性與可信度核實，並明確區分已核實事實、廠商自評、二手實測與分析推論。</p>
+  <div class="meta">
+    <span><b>查證截止日</b>　2026-12-09</span>
+    <span><b>版本</b>　v1.0（含兩次修正）</span>
+    <span><b>主要依據</b>　WorkBuddy 官方文件 + 七家模型廠商一手發布</span>
+    <span><b>適用對象</b>　WorkBuddy 桌面版使用者</span>
+  </div>
+  <div class="callout">
+    <b>核心結論：</b>沒有一個「最強」模型，只有「維度權重」與任務的配對。模型選擇器是<b>兩層並列、二選一、不疊加</b>的結構：A 層是自動調度三檔（快速／均衡／極致），B 層是手選具體模型。通用最優選為 <b>A 層「均衡」檔</b>；B 層通用最優選為 <b>Hy4 flash</b>、次選 <b>Hy4</b>。
+  </div>
+</header>
+
+<nav class="toc">
+  <h2>目錄</h2>
+  <ol>
+    <li><a href="#s1">適用範圍與重要前提</a></li>
+    <li><a href="#s2">來源核實與可信度分級</a></li>
+    <li><a href="#s3">決策框架：兩層並列結構</a></li>
+    <li><a href="#s4">A 層：三檔自動調度</a></li>
+    <li><a href="#s5">十個考量維度</a></li>
+    <li><a href="#s6">任務範疇 × 檔位 × 最優／次選對照表</a></li>
+    <li><a href="#s7">現行內建模型速查（16 款）</a></li>
+    <li><a href="#s8">證據等級宣告</a></li>
+    <li><a href="#s9">風險、限制與待確認事項</a></li>
+    <li><a href="#s10">實務操作 SOP</a></li>
+    <li><a href="#s11">附錄 A：來源清單</a></li>
+    <li><a href="#s12">附錄 B：標記與術語</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2><span class="num">01</span>適用範圍與重要前提</h2>
+  <p class="lead">模型清單是動態的，任何「哪個模型最好」的結論都必須標註版本與查證日期。</p>
+
+  <h3>1.1 官方文件之間的清單不一致（已核實）</h3>
+  <div class="tw"><table>
+    <thead><tr><th>文件／客戶端</th><th>模型清單規模</th><th>性質</th></tr></thead>
+    <tbody>
+      <tr><td>桌面版《模型配置》<br><small>workbuddy.cn/docs/workbuddy/…/Model</small></td><td><strong>16 款</strong></td><td>本報告主要依據，現行</td></tr>
+      <tr><td>App 版《選擇模型》<br><small>workbuddy.cn/docs/workbuddyapp/features/Model</small></td><td>12 款 + Auto</td><td>較舊清單；能力標籤定義仍有效</td></tr>
+      <tr><td>騰訊雲《WorkBuddy Enterprise 模型配置》<br><small>cloud.tencent.com.cn/document/product/236/134445</small></td><td>10 款 + Auto</td><td>明確標示更新於 2026-09-07，較舊</td></tr>
+      <tr><td>《新建任務欄》切換模型表<br><small>codebuddy.cn/docs/…/Task-Bar</small></td><td>5 個<b>家族</b></td><td>舊版、家族級建議，非現行型號實測</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <span class="tag t-real">實</span> 官方明文：「內置模型會隨著版本更新上下線」「<b>內置模型請以 WorkBuddy 客戶端實際展示為準</b>」；企業管理員在後台禁用的模型（含 auto）會在選擇器中隱藏或置灰。<b>本報告所有型號建議，以你客戶端當下實際顯示為最終依據。</b>
+  </div>
+  <p>另：官方定價頁「模型調度」一列載明，體驗版為「Auto 模型調度（限免全模型可選）」，標準版／高級版／旗艦版為「全模型可選」。<span class="tag t-real">實</span></p>
+</section>
+
+<section id="s2">
+  <h2><span class="num">02</span>來源核實與可信度分級</h2>
+  <p class="lead">依「先核實來源有效性與可信度」的要求，先把可用理據分級，再進行分析。</p>
+
+  <div class="legend">
+    <span><span class="tag t-real">實</span> 官方明文／已核實</span>
+    <span><span class="tag t-vendor">評</span> 廠商自評、內部評測</span>
+    <span><span class="tag t-infer">推</span> 本報告分析推論</span>
+    <span><span class="tag t-measure">測</span> 二手實測（單一時間點）</span>
+    <span><span class="tag t-unverified">未</span> 未能核實／待確認</span>
+    <span><span class="tag t-measure">排</span> 已排除，不作理據</span>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>來源</th><th>分級</th><th>核實結果與使用限制</th></tr></thead>
+    <tbody>
+      <tr><td><b>WorkBuddy 官方文件</b><br>模型配置／選擇模型／積分／定價／新建任務欄</td><td><span class="tag t-real">實</span></td><td>三檔定義、思考強度、上下文規則、能力標籤、繁忙程度、經濟模式、模型下線自動切換、Auto 機制、自定義模型與 Ollama 資料流向、各型號官方簡介。<b>可直接作為理據。</b></td></tr>
+      <tr><td><b>騰訊雲企業版文件</b><br>product/236/134445、product/378/134445</td><td><span class="tag t-real">實</span></td><td>有明確更新日期；補充「自動模式（Auto）啓用後根據任務自動選擇適合的模型」與安全注意事項。清單較舊。</td></tr>
+      <tr><td><b>模型廠商一手發布</b><br>騰訊混元、智譜、MiniMax、Kimi、DeepSeek、階躍星辰、小米</td><td><span class="tag t-real">實</span> <span class="tag t-vendor">評</span></td><td>型號規格、上下文長度、模態支援、發布日期<b>可信</b>；但效能分數、成本比、盲測結果多為<b>廠商自評或內部評測，非第三方獨立驗證</b>，不可用來宣稱「客觀最強」。</td></tr>
+      <tr><td><b>騰訊雲開發者社群用戶投稿</b><br>《WorkBuddy 三档模式的积分消耗比较与选型参考》2026-10-19</td><td><span class="tag t-measure">測</span></td><td>非官方定價頁。自稱三檔係數與倍率取自當日客戶端下發配置；作者自承積分為「便於橫向比較的估算值，不等同帳單原值」，且其模型清單已是舊快照。<b>僅作結構性參考，不作為定價事實。</b></td></tr>
+      <tr><td><b>自媒體／API 中轉站／第三方部落格</b><br>6oon.com、微信公眾號截圖文、crun.ai、4SAPI 接入文、qcode.cc、alixixi.com</td><td><span class="tag t-measure">排</span></td><td>存在商業利益衝突、或倍率與規格無從核實。<b>全數排除，未作為任何理據。</b></td></tr>
+      <tr><td><b>火山引擎 WorkBuddy 文件</b></td><td><span class="tag t-measure">排</span></td><td>內容屬方舟 Coding Plan 自訂接入的模型 ID，非 WorkBuddy 內建清單，避免混淆故不採用。</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout danger">
+    <b>特別標示：</b>「<b>Auto 分三層 = 快速／均衡／極致</b>」<span class="tag t-infer">推</span> — <b>官方文件沒有任何一處明文這樣寫</b>。官方桌面版稱「三档模型模式」，App／企業版稱「Auto 自動模式」，定價頁稱「Auto 模型調度」。本報告將兩者視為同一自動調度層的新舊呈現，係由「用詞演進」＋「三檔由系統在底層模型池自動調度」推論而來，<b>不混充為已核實事實</b>。
+  </div>
+</section>
+
+<section id="s3">
+  <h2><span class="num">03</span>決策框架：兩層並列結構</h2>
+  <p class="lead">最關鍵的結構認知：檔位與型號不是先後兩步驟，而是並列、互斥的兩個入口。</p>
+
+  <div class="vs">兩層並列　·　二選一　·　不疊加　·　選中項自帶係數即最終扣費係數 <span class="tag t-measure">測</span></div>
+  <div class="grid2">
+    <div class="card blue">
+      <h4>A 層｜自動調度（三檔）</h4>
+      <ul>
+        <li><b>快速</b>：簡單明確、響應最快、消耗最低</li>
+        <li><b>均衡</b>：絕大多數任務、效果與速度兼顧（官方預設建議）</li>
+        <li><b>極致</b>：重構、多步推理、需反覆驗證；稍慢但更穩定</li>
+      </ul>
+      <p><small>你決定「投入強度」，系統決定底層用哪個模型。<span class="tag t-real">實</span><span class="tag t-measure">測</span></small></p>
+    </div>
+    <div class="card teal">
+      <h4>B 層｜手選具體模型</h4>
+      <ul>
+        <li>16 款內建型號，各自標示積分倍率</li>
+        <li>自定義模型／本地 Ollama</li>
+        <li>依能力標籤（推理／視覺）、上下文、廠商強項挑選</li>
+      </ul>
+      <p><small>你決定「用哪個型號」，該型號倍率即最終係數。<span class="tag t-real">實</span><span class="tag t-measure">測</span></small></p>
+    </div>
+  </div>
+  <div class="card">
+    <h4>共同校驗項（兩層皆適用）</h4>
+    <p style="margin:0">思考強度　·　上下文視窗檔位　·　模型繁忙程度　·　積分倍率　·　經濟模式　·　思考強度與上下文在切換模型後不沿用 <span class="tag t-real">實</span></p>
+  </div>
+
+  <h3>3.1 決策順序</h3>
+  <ol class="flow">
+    <li><b>先定邊界</b>：是否涉及敏感資料、內網或合規要求？是 → 走 Ollama 本地部署／企業受管模型，結束。<span class="tag t-real">實</span></li>
+    <li><b>決定走哪一層</b>：需要特定能力（視覺標籤、1M 上下文、特定廠商強項、合規）→ 走 B 手選；否則走 A 三檔。<span class="tag t-infer">推</span></li>
+    <li><b>走 A</b>：依任務複雜度選快速／均衡／極致；不確定就用均衡。<span class="tag t-real">實</span></li>
+    <li><b>走 B</b>：依第 5 章十個維度與第 6 章對照表挑型號。<span class="tag t-infer">推</span></li>
+    <li><b>共同校驗</b>：確認能力標籤、上下文檔位、積分倍率、繁忙程度；必要時開經濟模式。<span class="tag t-real">實</span></li>
+  </ol>
+
+  <h3>3.2 何時必須離開 A 層改走 B 層</h3>
+  <p>三個明確觸發條件 <span class="tag t-infer">推</span>：① 需要官方能力標籤「視覺」或 1M 上下文；② 需要特定廠商強項（如 GLM-5.4 泛 Coding、Hy4 長程軟件工程）；③ 敏感資料與合規。其餘留在三檔讓系統調度更省事。</p>
+</section>
+
+<section id="s4">
+  <h2><span class="num">04</span>A 層：三檔自動調度</h2>
+  <p class="lead">以下三檔定義、適用場景與特點，逐字對應官方《模型配置》「模型選擇」一節。<span class="tag t-real">實</span></p>
+  <div class="tw"><table>
+    <thead><tr><th>檔位</th><th>官方適用場景</th><th>官方特點</th><th>對應任務層</th></tr></thead>
+    <tbody>
+      <tr><td><strong>快速模式</strong></td><td>簡單、明確的任務：日常問答、格式轉換、小段代碼修改、文案潤色</td><td>響應最快，消耗最低</td><td>L1 單點</td></tr>
+      <tr><td><strong>均衡模式</strong></td><td>絕大多數任務：寫文檔、分析數據、多文件代碼改動</td><td>效果和速度兼顧；<b>「不確定選哪檔時用它」</b></td><td>L2 常規（預設）</td></tr>
+      <tr><td><strong>極致模式</strong></td><td>複雜任務：跨模組重構、多步驟推理、需要反覆驗證的分析</td><td>響應稍慢、消耗更高，但複雜任務下結果更穩定</td><td>L3–L4 複雜／長程</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>4.1 積分倍率：僅有二手實測，官方未公示</h3>
+  <p><span class="tag t-measure">測</span> 騰訊雲開發者社群投稿（2026-10-19）記錄三檔係數為 <code>0.21 / 0.65 / 1.20</code>，並指出均衡相對快速約 3.10 倍、極致相對均衡僅約 1.85 倍；亦稱 Kimi-K3 之類高倍率模型交給極致檔調度可享 1.20 封頂。<b>該文自承為單一客戶端配置快照、積分為估算值，且模型清單已過時。</b></p>
+  <div class="callout warn">
+    <span class="tag t-unverified">未</span> <b>官方定價頁與積分頁從未逐條公示各檔／各模型倍率</b>；官方只說「模型選擇面板中每個模型名稱下方會標注積分倍率，數字越低消耗越少」。倍率亦會隨版本、限時免費、夜間折扣變動。<b>請以客戶端當下顯示為準，不要把 0.21／0.65／1.20 當成官方定價。</b>
+  </div>
+  <p><small>積分機制的官方明文：進階模型 Token 單價較高；任務越複雜、上下文越長，消耗越多；上下文視窗越大「不會讓模型變聰明，只會讓每輪消耗成倍增加」；聯網搜尋時系統預設以內建最低價模型彙總結果。<span class="tag t-real">實</span></small></p>
+</section>
+
+<section id="s5">
+  <h2><span class="num">05</span>十個考量維度</h2>
+  <p class="lead">分三層：能不能做（能力適配）／值不值（效率與成本）／能不能用（風險與治理）。</p>
+  <div class="grid3">
+    <div class="card">
+      <h4>能力適配</h4>
+      <ul style="padding-left:18px">
+        <li>推理深度與複雜度</li><li>上下文長度</li><li>視覺／多模態</li>
+        <li>長程 Agent 與工具調用</li><li>編程與軟件工程</li><li>中文寫作與辦公產物</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>效率與成本</h4>
+      <ul style="padding-left:18px">
+        <li>延遲／吞吐</li><li>積分倍率</li><li>上下文檔位費用</li>
+        <li>繁忙程度</li><li>經濟模式壓縮</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>風險與治理</h4>
+      <ul style="padding-left:18px">
+        <li>數據合規／本地部署</li><li>供應商可問責性</li><li>模型下線與切換</li>
+        <li>企業管理員白名單</li><li>第三方協議與隱私</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>維度</th><th>在客戶端看什麼／官方依據</th><th>取捨要點</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>推理深度／複雜度</td><td>快速・均衡・極致三檔；思考強度低／中／高／超高 <span class="tag t-real">實</span></td><td>越高越會自我檢查，但更慢更貴；官方說「一般無需單獨調整」</td></tr>
+      <tr><td>2</td><td>上下文長度</td><td>視窗檔位（300K／1M）、上下文用量圓環 <span class="tag t-real">實</span></td><td>官方明言「更大的窗口不會讓模型變聰明，只會讓每輪消耗成倍增加」；僅超長文檔才調大</td></tr>
+      <tr><td>3</td><td>視覺／多模態</td><td>能力標籤「視覺」＝圖片理解；拍照、截圖請選此類 <span class="tag t-real">實</span></td><td>無標籤者不能讀圖；原生多模態型號另見第 7 章</td></tr>
+      <tr><td>4</td><td>長程 Agent／工具調用</td><td>「推理」標籤、工具呼叫能力標記、Plan 模式 <span class="tag t-real">實</span></td><td>WorkBuddy 是 Agent 框架，模型只是「大腦」；自定義模型須勾選工具呼叫</td></tr>
+      <tr><td>5</td><td>編程與軟件工程</td><td>各型號官方簡介 <span class="tag t-real">實</span></td><td>小改 vs 跨模組重構需求差異極大</td></tr>
+      <tr><td>6</td><td>中文寫作／辦公產物</td><td>型號簡介；舊版官方表將中文寫作、會議紀要歸「騰訊混元」 <span class="tag t-real">實</span></td><td>WorkIndex 評測集正是 PPT 製作／修改、表格修復、文件編輯 <span class="tag t-vendor">評</span></td></tr>
+      <tr><td>7</td><td>延遲／吞吐</td><td>Flash 系型號、每輪執行時間顯示 <span class="tag t-real">實</span></td><td>高頻、互動、批量場景優先</td></tr>
+      <tr><td>8</td><td>積分成本</td><td>模型面板積分倍率、經濟模式 <span class="tag t-real">實</span></td><td>倍率越低越省；具體數字未核實 <span class="tag t-unverified">未</span></td></tr>
+      <tr><td>9</td><td>可用性／穩定性</td><td>繁忙程度：空閒／輕微擁堵／極度擁堵／不可用 <span class="tag t-real">實</span></td><td>模型下線自動切換同系列新型號；中途換模型下一輪才生效，且可能降低性能、增加積分</td></tr>
+      <tr><td>10</td><td>數據合規／可問責性</td><td>內建 vs 自定義 vs Ollama <span class="tag t-real">實</span></td><td>自定義模型：WorkBuddy「僅作通信鏈路」、API Key 僅本地保存、合規性由第三方負責；Ollama「數據不出本機」</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s6">
+  <h2><span class="num">06</span>任務範疇 × 檔位 × 最優／次選對照表</h2>
+  <p class="lead">A 層欄位＝建議自動調度檔位；B 層欄位＝若改為手選時的最優／次選。<b>除兩處騰訊官方直接建議外，所有配對皆為本報告推論，非官方排名。</b> <span class="tag t-infer">推</span></p>
+  <div class="tw"><table>
+    <thead><tr><th>#</th><th>任務範疇</th><th>主導維度</th><th>A 層檔位</th><th>B 層最優選</th><th>B 層次選</th><th>支持理據</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>日常問答、文案潤色、高頻批量</td><td>成本＋延遲</td><td><strong>快速</strong></td><td><strong>Hy4 flash</strong></td><td>Deepseek-V4.1-Flash</td><td><span class="tag t-real">實</span>騰訊<b>官方直接建議</b>大部分日常任務用 Hy4 flash；WorkBuddy 稱「日常主力、高頻規模化」。<span class="tag t-vendor">評</span>WorkIndex：單任務成本為 Hy4 的 1/20、用時最短。<span class="tag t-infer">推</span>DeepSeek 官方 1M、低成本、已全量接入 WorkBuddy</td></tr>
+      <tr><td>2</td><td>中文寫作、會議紀要、公文</td><td>中文＋辦公產物</td><td><strong>均衡</strong></td><td><strong>Hy4 flash</strong></td><td>Step-5</td><td><span class="tag t-real">實</span>舊版官方表：騰訊混元→中文寫作／會議紀要／中文文檔；騰訊推薦文檔處理用 flash。<span class="tag t-infer">推</span>Step-5 官方「專業辦公」且以低 Token 消耗為設計目標</td></tr>
+      <tr><td>3</td><td>Excel、數據分析、PPT 報表</td><td>辦公產物＋成本</td><td><strong>均衡</strong></td><td><strong>Hy4 flash</strong></td><td>MiniMax-M4</td><td><span class="tag t-vendor">評</span>WorkIndex 正是 PPT 製作／修改、表格修復、文件編輯。<span class="tag t-real">實</span>舊版官方表：MiniMax→Excel／數據分析／PPT。<span class="tag t-infer">推</span>M4 官方「辦公場景王者」但屬重型旗艦，僅長程編碼式產物才值得</td></tr>
+      <tr><td>4</td><td>超長文檔／跨檔案長脈絡</td><td>上下文</td><td><strong>均衡→極致</strong></td><td><strong>GLM-5.2</strong></td><td>Deepseek-V4.1-Flash</td><td><span class="tag t-real">實</span>GLM-5.2「1M 上下文，擅長長程任務」；DeepSeek 官方 1M 且 KV Cache 壓縮專為長上下文 Agent。<span class="tag t-infer">推</span>圖文混合改選 GLM-5.4</td></tr>
+      <tr><td>5</td><td>截圖、圖片、複雜圖表</td><td>視覺</td><td><strong>均衡</strong></td><td><strong>GLM-5.4</strong></td><td>Hy4</td><td><span class="tag t-real">實</span>WorkBuddy「擅長視覺理解與專業任務」；智譜官方原生圖像／影片／檔案、1M；騰訊 Hy4「細粒度圖像處理和複雜圖表分析」。<span class="tag t-infer">推</span>輕量截圖問答用 Hy4 flash 即足且更省</td></tr>
+      <tr><td>6</td><td>創意設計、3D、互動前端</td><td>視覺＋編程</td><td><strong>極致</strong></td><td><strong>GLM-5.4</strong></td><td>Kimi-K3.1-Pro</td><td><span class="tag t-vendor">評</span>智譜「泛 Coding」含影片、遊戲、3D 建模；Kimi 官方 3D 創作／前端／Blender 腳本。<span class="tag t-infer">推</span>配對</td></tr>
+      <tr><td>7</td><td>代碼開發、前端、跨模組重構</td><td>編程＋長程</td><td><strong>極致</strong></td><td><strong>Hy4</strong></td><td>GLM-5.3</td><td><span class="tag t-real">實</span>騰訊<b>官方直接建議</b>「長程軟件工程等複雜任務中使用智能上限更高的 Hy4」；GLM-5.3「擅長複雜軟件工程與長程 Agent 任務」。<span class="tag t-vendor">評</span>Hy4 在 WorkBuddy 場景 9/12 第一為騰訊自評</td></tr>
+      <tr><td>8</td><td>長程自主 Agent、多步驟項目</td><td>長程＋工具</td><td><strong>極致</strong></td><td><strong>Hy4</strong></td><td>Kimi-K3.1-Pro</td><td><span class="tag t-real">實</span>Hy4 首次支援電腦操作、跨應用長程任務專項訓練；Kimi 官方 3T／1M／長程 Agent。<span class="tag t-infer">推</span>建議開 Plan 模式，並避免中途換模型</td></tr>
+      <tr><td>9</td><td>深度研究、金融／科研、反覆核證</td><td>推理＋事實一致性</td><td><strong>極致</strong></td><td><strong>Hy4</strong></td><td>Xiaomi MiMo-V2.6-Pro</td><td><span class="tag t-vendor">評</span>騰訊稱幻覺率 12.95%→7.2%、無依據假設錯誤 23.1%→5.6%（<b>內部評測</b>）；213 位金融專業者、579 個真實任務盲測總分最高。<span class="tag t-real">實</span>WorkBuddy 稱 MiMo-Pro 面向專業／長程／科研</td></tr>
+      <tr><td>10</td><td>敏感資料、內網合規</td><td>合規</td><td>不適用</td><td><strong>Ollama 本地部署</strong></td><td>企業版受管內建模型</td><td><span class="tag t-real">實</span>官方「數據不出本機，適合金融、政企、敏感項目」；企業管理員可禁用模型；自定義模型內容直達第三方。<span class="tag t-infer">推</span>匿名模型 Space-Bunny 供應商不透明，不宜處理敏感資料</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>6.1 任務層與檔位速查</h3>
+  <div class="tw"><table>
+    <thead><tr><th>任務層</th><th>典型任務</th><th>官方檔位</th><th>對應本表範疇</th><th>何時改走 B 層手選</th></tr></thead>
+    <tbody>
+      <tr><td>L1 單點</td><td>問答、改錯字、格式轉換</td><td><strong>快速</strong></td><td>#1</td><td>量大且要極省 → 直選低倍率型號 <span class="tag t-measure">測</span></td></tr>
+      <tr><td>L2 常規</td><td>總結、紀要、常規分析、寫文檔</td><td><strong>均衡（預設）</strong></td><td>#2、#3、#5 輕量</td><td>須保證圖片輸入 → 手選帶「視覺」標籤者 <span class="tag t-real">實</span></td></tr>
+      <tr><td>L3 複雜</td><td>多文件代碼、方案策劃、數據建模</td><td><strong>均衡 → 極致</strong></td><td>#6、#7、#8</td><td>需 1M 長脈絡 → 手選 GLM-5.2 等 <span class="tag t-real">實</span></td></tr>
+      <tr><td>L4 長程／高風險</td><td>重構、交叉核對、深度研究</td><td><strong>極致</strong></td><td>#9</td><td>合規／內網 → Ollama <span class="tag t-real">實</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s7">
+  <h2><span class="num">07</span>現行內建模型速查（16 款）</h2>
+  <p class="lead">逐字對應官方《模型配置》「內置模型」表之簡介。<span class="tag t-real">實</span>　僅為官方定位描述，非效能排名。</p>
+  <div class="tw"><table>
+    <thead><tr><th>家族</th><th>型號</th><th>官方簡介</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">騰訊混元</td><td>Hy4</td><td>最新旗艦模型，Agent 與多模專長</td></tr>
+      <tr><td>Hy4 flash</td><td>更輕量、更高效的日常主力模型。適合日常辦公等高頻、規模化場景</td></tr>
+      <tr><td rowspan="4">智譜 GLM</td><td>GLM-5.4</td><td>原生多模態模型，擅長視覺理解與專業任務</td></tr>
+      <tr><td>GLM-5.3</td><td>旗艦模型，擅長複雜軟件工程與長程 Agent 任務</td></tr>
+      <tr><td>GLM-5.3-Flash</td><td>原生多模態模型，擅長視覺理解與專業任務</td></tr>
+      <tr><td>GLM-5.2</td><td>1M 上下文，擅長長程任務</td></tr>
+      <tr><td>匿名</td><td>Space-Bunny</td><td>推理速度極快，編碼能力強勁，並支援原生多模態輸入的匿名大模型 <span class="tag t-unverified">未</span>供應商未核實</td></tr>
+      <tr><td rowspan="2">MiniMax</td><td>MiniMax-M4</td><td>MiniMax 全新旗艦模型，辦公場景王者，支援長程編碼，Coding to Everything</td></tr>
+      <tr><td>MiniMax-M3.1-Flash</td><td>原生多模態，擅長 office、agentic、編程任務，推理速度優異</td></tr>
+      <tr><td rowspan="3">Kimi</td><td>Kimi-K3.1-Pro</td><td>Kimi 全新旗艦模型，3 萬億級參數。辦公、代碼、3D 創作與長程 Agent 能力全面升級</td></tr>
+      <tr><td>Kimi-K3</td><td>擅長處理複雜的長程自主任務，前端開發能力突出，同時在知識工作與科研推理上表現出色</td></tr>
+      <tr><td>Kimi-K2.8-Preview</td><td>擅長處理複雜的長程自主任務，前端開發能力突出，同時在知識工作與科研推理上表現出色</td></tr>
+      <tr><td rowspan="2">DeepSeek</td><td>Deepseek-V4.1-Flash</td><td>已更新至 V4.1-Flash-1017 最新版，支援 1M 上下文窗口，原生多模態</td></tr>
+      <tr><td>Deepseek-V4-Pro</td><td>DeepSeek 旗艦模型，支援 1M 上下文窗口 <span class="tag t-unverified">未</span>狀態待確認，見 9.1</td></tr>
+      <tr><td>階躍星辰</td><td>Step-5</td><td>新一代旗艦模型，高效完成複雜任務，擅長軟件工程、專業辦公與創意設計</td></tr>
+      <tr><td>小米</td><td>Xiaomi MiMo-V2.6-Pro</td><td>旗艦推理模型，面向專業、長程、複雜工作流，並兼顧科學研究、網絡安全等高階能力</td></tr>
+    </tbody>
+  </table></div>
+  <p><small>廠商一手資料補充（規格可信、效能數字屬自評 <span class="tag t-vendor">評</span>）：Hy4 770B／1M／首次視覺與電腦操作；Hy4 flash 224B／12B 激活／1M／&gt;150 tps；GLM-5.4 1M／128K 輸出／原生圖像影片檔案；MiniMax-M4 2.74T／1M；Kimi-K3.1-Pro 3T／1M；DeepSeek-V4.1-Flash 552B／1M／原生多模態；Step-5 600B／1M／文字圖片影片；MiMo-V2.6-Pro 全模態旗艦推理。</small></p>
+</section>
+
+<section id="s8">
+  <h2><span class="num">08</span>證據等級宣告</h2>
+  <p class="lead">依「不使用未經證實、不可信來源作為分析理據；推論須明確標示」的要求，逐項列明。</p>
+  <div class="tw"><table>
+    <thead><tr><th>等級</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-real">實</span> 已核實官方明文</td><td>三檔定義與適用場景；思考強度；上下文視窗規則；能力標籤定義（推理／視覺）；繁忙程度四態；經濟模式；模型下線自動切換（優先同系列新型號、設定不沿用）；Auto／模型調度機制；積分隨倍率與視窗變動；自定義模型與 Ollama 的資料流向；企業管理員可禁用模型；各型號官方簡介；#1 與 #7 的兩條騰訊官方直接建議。</td></tr>
+      <tr><td><span class="tag t-vendor">評</span> 官方發布但屬自評</td><td>WorkIndex 成本比（1/13、1/20、1/8）、85 位內部用戶 259 任務盲測、Hy4 於 WorkBuddy 9/12 場景第一、幻覺率 12.95%→7.2% 與無依據假設錯誤 23.1%→5.6%、各廠商 Terminal-Bench／Artificial Analysis 分數。<b>非第三方獨立驗證，不得據此宣稱「客觀最強」。</b></td></tr>
+      <tr><td><span class="tag t-infer">推</span> 本報告推論</td><td>「Auto 分三層」的對應關係；兩層決策順序；第 6 章所有「最優／次選」配對（#1、#7 除外）；離開 A 層的三個觸發條件；Space-Bunny 不宜處理敏感資料。<b>非官方排名，建議以自身真實任務做 A/B 驗證。</b></td></tr>
+      <tr><td><span class="tag t-measure">測</span> 二手實測</td><td>三檔係數 0.21／0.65／1.20、兩層並列不疊加、極致 1.20 封頂、L1–L4 任務矩陣、各模型倍率帶。來源為騰訊雲開發者社群用戶投稿（2026-10-19），單機配置快照、作者自承估算值、模型清單已過時。</td></tr>
+      <tr><td><span class="tag t-unverified">未</span> 未能核實</td><td>各檔／各模型具體積分倍率（官方定價頁與積分頁未列）；Space-Bunny 供應商與技術細節；Kimi K3.1 Pro Highspeed／MiMo UltraSpeed 是否為 WorkBuddy 內建選項（僅見於廠商 API 規格）；官方是否明文定義 Auto 與三檔的關係。</td></tr>
+      <tr><td><span class="tag t-measure">排</span> 已排除</td><td>6oon.com、微信公眾號截圖文、docs.crun.ai、4SAPI 中轉站接入文、qcode.cc、alixixi.com、火山引擎 Coding Plan 文件。<b>全數未作為理據。</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s9">
+  <h2><span class="num">09</span>風險、限制與待確認事項</h2>
+
+  <h3>9.1 官方文件互相矛盾：Deepseek-V4-Pro 狀態 <span class="tag t-unverified">未</span></h3>
+  <p>WorkBuddy 現行內建清單仍列出 Deepseek-V4-Pro；但 DeepSeek 2026-09-10 新聞稿稱「計畫有序下線 V4 Pro」，2026-09-14 12:00 後 <code>deepseek-v4-pro</code> 請求將全部路由至 V4.1 Flash 並按 Flash 計價；<b>同日 Change Log 卻又寫</b>「應使用者要求，決定在 9 月 14 日後繼續提供 DeepSeek V4 Pro API 服務」。兩份官方文件說法不一致。<b>以 WorkBuddy 客戶端與 DeepSeek 最新公告為準。</b></p>
+
+  <h3>9.2 其他限制</h3>
+  <ul>
+    <li><b>清單時效</b> <span class="tag t-real">實</span>：內建模型會隨版本上下線；下線後自動切換同系列新型號，思考強度與上下文設定不沿用，定時任務會同步更新配置。</li>
+    <li><b>中途切換代價</b> <span class="tag t-real">實</span>：對話進行中換模型，下一輪才生效，且可能降低性能、增加積分消耗。</li>
+    <li><b>自定義模型風險</b> <span class="tag t-real">實</span>：WorkBuddy 僅作通信鏈路，輸入內容直達第三方；API Key 僅本地保存；<b>可用性、穩定性、安全性、合規性與生成結果請關注第三方服務狀態與公告</b>，費用由使用者自付。接入前應閱讀該服務方協議與隱私政策。</li>
+    <li><b>訂閱版本差異</b> <span class="tag t-real">實</span>：體驗版為 Auto 模型調度（限免全模型可選），標準版以上全模型可選；不同版本可用模型與積分額度不同。</li>
+    <li><b>廠商評測偏誤</b> <span class="tag t-vendor">評</span>：多數效能比較由模型廠商自行發布，且部分以自家產品（WorkBuddy）為評測場景，存在利益關聯。</li>
+    <li><b>匿名模型可問責性</b> <span class="tag t-infer">推</span>：Space-Bunny 標為「匿名大模型」，供應商不透明，敏感或需稽核的任務不宜使用。</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><span class="num">10</span>實務操作 SOP</h2>
+  <ol>
+    <li><b>以「均衡」檔為預設基線</b> <span class="tag t-real">實</span>：官方「不確定選哪檔時用它」「絕大多數任務」。不要一律用極致，也不要一律用快速。</li>
+    <li><b>確認兩層二選一、不疊加</b> <span class="tag t-measure">測</span>：不要期待「均衡檔 ＋ 指定 Hy4」同時生效；選中項自帶係數即最終扣費係數。</li>
+    <li><b>只在三個觸發條件下改手選</b> <span class="tag t-infer">推</span>：視覺／1M 標籤、特定廠商強項、合規需求。</li>
+    <li><b>長對話開經濟模式</b> <span class="tag t-real">實</span>：個人版預設開啟，系統自動壓縮上下文降低積分；僅需完整保留全部上下文時才關閉。上下文視窗保持預設檔位。</li>
+    <li><b>不要在任務中途換模型</b> <span class="tag t-real">實</span>：下一輪才生效，且可能降低性能、增加積分。</li>
+    <li><b>定時任務要複核</b> <span class="tag t-real">實</span>：模型下線會被自動換成同系列新型號，思考強度／上下文設定不會沿用。</li>
+    <li><b>省錢優先級</b> <span class="tag t-measure">測</span>：新任務開新視窗 ＞ 壓縮冗餘上下文 ＞ 降檔位。上下文治理的收益大於任何一次檔位切換。</li>
+    <li><b>敏感資料先走合規路徑</b> <span class="tag t-real">實</span>：Ollama 本地部署（數據不出本機）或企業受管模型；勿用來歷不明的自定義中轉站。</li>
+    <li><b>用自己的產物驗收，不要用榜單驗收</b> <span class="tag t-infer">推</span>：記錄正確率、返工次數、單任務耗時與實際積分消耗；廠商自評分數僅作方向參考。</li>
+    <li><b>每次版本更新後重看一次清單</b> <span class="tag t-real">實</span>：以客戶端實際展示為準，本報告型號建議隨之失效。</li>
+  </ol>
+</section>
+
+<section id="s11">
+  <h2><span class="num">11</span>附錄 A：來源清單</h2>
+  <h3>A.1 WorkBuddy／騰訊官方文件 <span class="tag t-real">實</span></h3>
+  <ul class="src-list">
+    <li>模型配置（桌面版）　<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model">workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Model</a></li>
+    <li>選擇模型（App 版）　<a href="https://www.workbuddy.cn/docs/workbuddyapp/features/Model">workbuddy.cn/docs/workbuddyapp/features/Model</a></li>
+    <li>積分　<a href="https://www.workbuddy.cn/docs/workbuddy/Credits">workbuddy.cn/docs/workbuddy/Credits</a></li>
+    <li>定價詳情　<a href="https://www.workbuddy.cn/docs/workbuddy/Pricing">workbuddy.cn/docs/workbuddy/Pricing</a></li>
+    <li>WorkBuddy 簡介　<a href="https://www.workbuddy.cn/docs/workbuddy/Overview">workbuddy.cn/docs/workbuddy/Overview</a></li>
+    <li>新建任務欄（舊版家族級場景表）　<a href="https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Task-Bar">codebuddy.cn/docs/workbuddy/…/Task-Bar</a></li>
+    <li>WorkBuddy Enterprise 模型配置（更新 2026-09-07）　<a href="https://cloud.tencent.com.cn/document/product/236/134445">cloud.tencent.com.cn/document/product/236/134445</a></li>
+    <li>模型配置（product/378）　<a href="https://cloud.tencent.com.cn/document/product/378/134445">cloud.tencent.com.cn/document/product/378/134445</a></li>
+  </ul>
+
+  <h3>A.2 模型廠商一手發布 <span class="tag t-real">實</span> <span class="tag t-vendor">評</span></h3>
+  <ul class="src-list">
+    <li>騰訊混元 Hy4 正式發布　<a href="https://hunyuan.tencent.com/research/hy4">hunyuan.tencent.com/research/hy4</a>；Hy4 flash 發布（2026-11-16）　<a href="https://www.tencent.com/tencent-launches-hy4">tencent.com/tencent-launches-hy4</a></li>
+    <li>智譜 GLM-5.4 模型介紹　<a href="https://docs.bigmodel.cn/cn/guide/models">docs.bigmodel.cn/cn/guide/models</a>；模型與產品發布記錄（2026-11-23、12-02）　<a href="https://docs.bigmodel.cn/cn/update/new-releases">docs.bigmodel.cn/cn/update/new-releases</a></li>
+    <li>MiniMax M4（2026-12-03）　<a href="https://www.minimax.cn/blog/m4">minimax.cn/blog/m4</a></li>
+    <li>Kimi K3.1 Pro　<a href="https://kimi.com/news/kimi-k3-1-pro">kimi.com/news/kimi-k3-1-pro</a>；Kimi 開放平台定價　<a href="https://platform.kimi.ai/zh-hant">platform.kimi.ai/zh-hant</a></li>
+    <li>DeepSeek V4.1 Flash（2026-09-10）　<a href="https://www.deepseek.com/zh/news/deepseek-v4-1-flash/">deepseek.com/zh/news/deepseek-v4-1-flash/</a>；模型與價格　<a href="https://api-docs.deepseek.com/zh-cn/quick_start/pricing">api-docs.deepseek.com/zh-cn/quick_start/pricing</a>；Change Log　<a href="https://api-docs.deepseek.com/updates/">api-docs.deepseek.com/updates/</a></li>
+    <li>階躍 Step-5 模型頁　<a href="https://platform.stepfun.com/docs/zh/guides/models/step-5">platform.stepfun.com/docs/zh/guides/models/step-5</a>；發布（2026-12-01）　<a href="https://www.stepfun.com/news/step-5">stepfun.com/news/step-5</a></li>
+    <li>小米 MiMo-V2.6（2026-09-22）　<a href="https://mimo.mi.com/docs/zh-CN/news/latest/v2-6">mimo.mi.com/docs/zh-CN/news/latest/v2-6</a></li>
+  </ul>
+
+  <h3>A.3 二手實測（結構性參考，非定價事實） <span class="tag t-measure">測</span></h3>
+  <ul class="src-list">
+    <li>騰訊雲開發者社群用戶投稿《WorkBuddy 三档模式的积分消耗比较与选型参考》，2026-10-19　<a href="https://cloud.tencent.com.cn/developer/article/2764047">cloud.tencent.com.cn/developer/article/2764047</a></li>
+  </ul>
+
+  <h3>A.4 已排除，不作理據 <span class="tag t-measure">排</span></h3>
+  <ul class="src-list">
+    <li class="excluded">6oon.com《Work buddy 內置各大模型對比》</li>
+    <li class="excluded">微信公眾號截圖文（自媒體推廣文）</li>
+    <li class="excluded">docs.crun.ai《WorkBuddy 配置教程》（API 中轉商）</li>
+    <li class="excluded">騰訊雲開發者社群 4SAPI 中轉站接入文</li>
+    <li class="excluded">qcode.cc《GLM-5.4 上手指南》（第三方 API 服務，自述無官方合作）</li>
+    <li class="excluded">alixixi.com 模型切換教學文</li>
+    <li class="excluded">火山引擎 WorkBuddy 文件（屬 Coding Plan 自訂接入，非內建清單）</li>
+  </ul>
+</section>
+
+<section id="s12">
+  <h2><span class="num">12</span>附錄 B：標記與術語</h2>
+  <div class="tw"><table>
+    <thead><tr><th>標記／術語</th><th>含義</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag t-real">實</span></td><td>官方文件明文，已核實；可作為理據</td></tr>
+      <tr><td><span class="tag t-vendor">評</span></td><td>廠商官方發布，但屬自評／內部評測，非第三方獨立驗證</td></tr>
+      <tr><td><span class="tag t-infer">推</span></td><td>本報告依已核實描述所做的配對推論，非官方排名</td></tr>
+      <tr><td><span class="tag t-measure">測</span></td><td>單一時間點的二手實測，僅供結構參考</td></tr>
+      <tr><td><span class="tag t-unverified">未</span></td><td>未能核實或官方文件互相矛盾，待確認</td></tr>
+      <tr><td><span class="tag t-measure">排</span></td><td>已排除來源，未作為理據</td></tr>
+      <tr><td>A 層／B 層</td><td>A＝自動調度三檔（快速／均衡／極致）；B＝手選具體模型。兩者並列、二選一、不疊加</td></tr>
+      <tr><td>能力標籤</td><td>「推理」＝邏輯推理、任務規劃與多步驟執行；「視覺」＝圖片理解（拍照、截圖請選此類）<span class="tag t-real">實</span></td></tr>
+      <tr><td>思考強度</td><td>模型給出答案前的推理投入，檔位隨模型而定；官方建議一般無需調整 <span class="tag t-real">實</span></td></tr>
+      <tr><td>經濟模式</td><td>原「Max 模式」開關，位於設定 → 智能體；開啟時自動壓縮上下文以降低積分 <span class="tag t-real">實</span></td></tr>
+      <tr><td>繁忙程度</td><td>空閒／輕微擁堵／極度擁堵／不可用；僅供參考，不阻止選擇 <span class="tag t-real">實</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  WorkBuddy 模型使用指引報告　v1.0　·　查證截止 2026-12-09　·　內建模型以 WorkBuddy 客戶端實際展示為準<br>
+  本報告不含未經證實來源作為理據；所有推論與待確認事項均已標示。
+</footer>
+
+</div>
+</body>
+</html>
