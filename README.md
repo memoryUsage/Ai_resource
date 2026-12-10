@@ -16,17 +16,17 @@ Ai_resource/
 ├── .gitignore
 │
 │  【既有內容目錄】
-├── AI分析報告/               AI 工具評估、選型比較、分析報告（12 檔）
+├── AI分析報告/               AI 工具評估、選型比較、分析報告（15 檔）
 ├── AI應用指引/               AI 應用能力、協作流程、使用指引（5 檔）
 ├── AI檔案效果圖/             HTML 視覺稿與版面預覽（2 檔）
 ├── Antigravity_Usage/        /gh-sync 技能定義與自動化腳本
 │
-│  【預留目錄｜依現有檔案推測後續會用到，目前僅有 README.md】
-├── Prompt庫/                 Prompt 模板、變數與分類定義
-├── 參考資料/                 來源清單、官方文件快照、查證紀錄
-├── 素材/                     圖片、截圖、匯出圖、附件
-├── 歸檔/                     已不適用的舊版主題文件
-└── tasks/                    單次任務的歸檔包（SUMMARY / CONVERSATION）
+│  【後續目錄｜依既有檔案推測而預留，2026-12-10 起陸續有內容】
+├── Prompt庫/                 Prompt 模板、變數與分類定義（已有 1 檔）
+├── 參考資料/                 來源清單、官方文件快照、查證紀錄（已有 1 檔）
+├── 素材/                     圖片、截圖、匯出圖、附件（已有 1 檔）
+├── 歸檔/                     已不適用的舊版主題文件（預留）
+└── tasks/                    單次任務的歸檔包（SUMMARY / CONVERSATION，預留）
 ```
 
 > **每個資料夾都有一份 `README.md`**，寫明該目錄「放什麼／不放什麼／命名規則」。新檔案不知道放哪裡時，先看下面這張表，再看該目錄的 README。
@@ -90,6 +90,16 @@ AI 工具的評估、比較與選型報告。詳見 [`AI分析報告/README.md`]
 | `WorkBuddy-Model-Selection-Guide.md` | WorkBuddy 內建模型使用指引／選型報告 v1.0（文字版，查證截止 2026-12-09）：兩層決策框架、十個考量維度、任務 × 檔位 × 最優／次選對照表、16 款模型速查、證據分級、操作 SOP 與來源清單 |
 | `WorkBuddy-Model-Selection-Guide.html` | 同一報告的排版版（含目錄與深色模式），可直接用瀏覽器開啟；兩者皆保留 |
 
+### 消費電子配件選型（2026-12-10）
+
+| 檔案 | 內容 |
+|---|---|
+| `electronics-screening-review-2026-12-10.md` | 日常電子配件同價位篩選分析報告（複檢版 v2）：來源逐項核對、8 項明確保留／10 項修正／8 項補足、資料衝突登錄、A／B／C 來源分級、查驗作業鏈 |
+| `CCC_recall_query_comparison_2026-12-10.xlsx` | CCC 證書與產品召回查詢逐步指南：16 列查詢比較表（渠道／所需資料／操作步驟／判讀重點／注意事項）＋ 7 種結果判讀速查 |
+| `one-page-summary-2026-12-10.html` | 手機一頁式摘要，可另存 PDF／列印（同主題 PNG 長圖見 `素材/`） |
+
+> 查核基準日 2026-12-10，全部不含品牌或型號推薦。`.md` 內文提及的 v1 指南 `consumer-accessory-selection-guide-2026-12-10.html` 未上傳、僅存本機；庫內查無此檔並非缺漏。
+
 ### 開發流程與技術指引
 
 | 檔案 | 內容 |
@@ -144,7 +154,7 @@ Antigravity 環境的 `/gh-sync` 技能，用來把工作區產出與對話紀�
 
 **價格與規格**：報告中的工具價格、配額、功能可能已變動，特別是標註「待查證」的項目。訂閱或導入前請以官方頁面為準，查證紀錄可放 `參考資料/`。
 
-**容量**：目前兩個 PDF 合計約 5.1 MB，佔倉庫大部分體積（全庫約 5.6 MB，遠低於 GitHub 建議值）。新增大型檔案前請先評估壓縮或外部存放；單檔超過 100 MiB 會被 GitHub 拒絕推送。
+**容量**：兩個 PDF 合計約 5.1 MB 仍是最大宗；2026-12-10 新增的 PNG 長圖約 620 KB，另三檔合計約 56 KB，全庫仍遠低於 GitHub 建議值。新增大型檔案前請先評估壓縮或外部存放；單檔超過 100 MiB 會被 GitHub 拒絕推送。
 
 ---
 
@@ -156,5 +166,6 @@ Antigravity 環境的 `/gh-sync` 技能，用來把工作區產出與對話紀�
 | 2026-12-09 | 為 4 個既有資料夾各補一份 `README.md`（用途／收什麼／不收什麼）；依現有檔案推測後續需求，預留 `Prompt庫/`、`參考資料/`、`素材/`、`歸檔/`、`tasks/` 五個目錄並各附說明；新增歸檔決策表與 `.gitignore` |
 | 2026-12-09 | **命名統一**：`AI 分析報告/` → `AI分析報告/`；`QA工具选型指南.html` → `QA工具選型指南.html`、`Cashew-vs-YNAB-对比与一页摘要.html` → `Cashew-vs-YNAB-對比與一頁摘要.html`；同步更新全部 README 的路徑引用，並覆核 5 個預留目錄的說明。備份標籤 `backup-before-naming-20261209` |
 | 2026-12-09 | 上傳 `WorkBuddy-Model-Selection-Guide.md` / `.html`（模型選型報告 v1.0，文字版＋排版版）至 `AI分析報告/`；同步更新根 README、該目錄 README 與 `參考資料/` 的說明。SHA-256 與來源逐一比對一致。備份標籤 `backup-before-upload-20261209` |
+| 2026-12-10 | 上傳日常電子配件篩選系列 3 份交付（`electronics-screening-review-2026-12-10.md`、`CCC_recall_query_comparison_2026-12-10.xlsx`、`one-page-summary-2026-12-10.html`）至 `AI分析報告/`；長圖 `.png` 依規則放 `素材/`。同步更新根 README、`AI分析報告/`、`素材/`、`參考資料/` 四份索引；4 檔 SHA-256 與本機逐一比對一致。備份標籤 `backup-before-upload-20261210` |
 
-每次整理前都會建立備份標籤（`backup-before-cleanup-20261206`、`backup-before-upload-20261206`、`backup-before-folder-readme-20261209`、`backup-before-naming-20261209`、`backup-before-upload-20261209`），可用 `git checkout <tag>` 還原。
+每次整理前都會建立備份標籤（`backup-before-cleanup-20261206`、`backup-before-upload-20261206`、`backup-before-folder-readme-20261209`、`backup-before-naming-20261209`、`backup-before-upload-20261209`、`backup-before-upload-20261210`），可用 `git checkout <tag>` 還原。
