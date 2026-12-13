@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>向AI精簡下達任務的終極指南 v2.0 — 全能力覆蓋版</title>
+    <style>
+        :root {
+            --bg: #0d1117; --bg-card: #161b22; --bg-card-hover: #1c2128;
+            --border: #30363d; --border-light: #484f58;
+            --text: #e6edf3; --text-secondary: #8b949e; --text-muted: #6e7681;
+            --accent: #58a6ff; --accent-hover: #79b8ff;
+            --green: #3fb950; --yellow: #d29922; --orange: #db6d28;
+            --red: #f85149; --purple: #bc8cff; --cyan: #39c5cf;
+            --pink: #f778ba; --teal: #2dd4bf;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'PingFang TC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg); color: var(--text); line-height: 1.8; font-size: 15px; letter-spacing: 0.02em;
+        }
+        .container { max-width: 920px; margin: 0 auto; padding: 0 24px 80px; }
+        .hero { text-align: center; padding: 60px 24px 40px; background: linear-gradient(180deg, #0d1117 0%, #161b22 100%); border-bottom: 1px solid var(--border); }
+        .hero-badge { display: inline-block; padding: 6px 16px; background: rgba(88,166,255,0.1); border: 1px solid rgba(88,166,255,0.3); border-radius: 20px; color: var(--accent); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; margin-bottom: 20px; }
+        .hero-version { display: inline-block; padding: 3px 10px; background: rgba(63,185,80,0.1); border: 1px solid rgba(63,185,80,0.3); border-radius: 12px; color: var(--green); font-size: 11px; font-weight: 600; margin-left: 8px; }
+        .hero h1 { font-size: 32px; font-weight: 800; line-height: 1.3; margin-bottom: 12px; background: linear-gradient(135deg, #e6edf3 0%, #58a6ff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-subtitle { font-size: 16px; color: var(--text-secondary); max-width: 680px; margin: 0 auto; }
+        .hero-meta { margin-top: 24px; display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .hero-meta span { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+        .hero-meta span::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+        .hero-whats-new { margin-top: 28px; padding: 16px 24px; background: rgba(63,185,80,0.06); border: 1px solid rgba(63,185,80,0.2); border-radius: 10px; max-width: 680px; margin-left: auto; margin-right: auto; text-align: left; }
+        .hero-whats-new-title { font-size: 12px; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
+        .hero-whats-new ul { list-style: none; font-size: 13px; color: var(--text-secondary); }
+        .hero-whats-new li { padding: 3px 0; padding-left: 18px; position: relative; }
+        .hero-whats-new li::before { content: '\25B8'; position: absolute; left: 0; color: var(--green); }
+        .toc { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin: 32px 0; }
+        .toc-title { font-size: 13px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 16px; }
+        .toc-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 24px; list-style: none; }
+        .toc-list a { color: var(--text-secondary); text-decoration: none; font-size: 14px; transition: color 0.2s; display: flex; align-items: center; gap: 8px; }
+        .toc-list a:hover { color: var(--accent); }
+        .toc-list a .num { color: var(--accent); font-weight: 700; min-width: 24px; }
+        .toc-list a .new-tag { font-size: 10px; color: var(--green); font-weight: 700; }
+        @media (max-width: 600px) { .toc-list { grid-template-columns: 1fr; } }
+        .section { margin: 48px 0; }
+        .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; flex-wrap: wrap; }
+        .section-num { font-size: 13px; font-weight: 800; color: var(--bg); background: var(--accent); padding: 3px 10px; border-radius: 6px; flex-shrink: 0; }
+        .section-num.new { background: var(--green); }
+        .section h2 { font-size: 22px; font-weight: 700; color: var(--text); }
+        .section-sub { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; padding-left: 44px; }
+        .section h3 { font-size: 17px; font-weight: 600; color: var(--accent); margin: 28px 0 12px; }
+        .section h4 { font-size: 15px; font-weight: 600; color: var(--yellow); margin: 20px 0 10px; }
+        .section p { margin-bottom: 14px; color: var(--text); }
+        .section strong { color: var(--accent); font-weight: 600; }
+        .section ul, .section ol { margin: 12px 0 16px 20px; }
+        .section li { margin-bottom: 8px; color: var(--text); }
+        .section blockquote { border-left: 3px solid var(--accent); background: rgba(88,166,255,0.06); padding: 16px 20px; border-radius: 0 8px 8px 0; margin: 16px 0; color: var(--text-secondary); font-size: 14px; }
+        .section blockquote strong { color: var(--accent-hover); }
+        .code-block { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; margin: 16px 0; overflow: hidden; }
+        .code-block-header { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; background: var(--bg-card); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-muted); font-family: 'SF Mono', 'Fira Code', monospace; }
+        .code-block-header .tag { color: var(--green); font-weight: 600; }
+        .code-block-header .copy-hint { color: var(--text-muted); font-size: 11px; }
+        .code-block pre { padding: 16px 20px; overflow-x: auto; font-size: 13px; line-height: 1.7; font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace; }
+        .code-block pre .comment { color: var(--text-muted); }
+        .code-block pre .keyword { color: var(--purple); }
+        .code-block pre .string { color: var(--green); }
+        .code-block pre .highlight { color: var(--yellow); }
+        .code-block pre .accent { color: var(--cyan); }
+        .code-block pre .var { color: var(--accent); }
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 20px 0; }
+        .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; transition: all 0.2s; }
+        .card:hover { border-color: var(--border-light); background: var(--bg-card-hover); }
+        .card-icon { font-size: 20px; margin-bottom: 12px; }
+        .card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+        .card p { font-size: 13px; color: var(--text-secondary); margin-bottom: 0; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); }
+        .comparison-table th { background: var(--bg-card); padding: 12px 16px; text-align: left; font-weight: 600; color: var(--accent); border-bottom: 1px solid var(--border); }
+        .comparison-table td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text-secondary); }
+        .comparison-table tr:last-child td { border-bottom: none; }
+        .comparison-table tr:hover td { background: rgba(88,166,255,0.03); }
+        .comparison-table .highlight-cell { color: var(--yellow); font-weight: 500; }
+        .template-box { background: linear-gradient(135deg, rgba(88,166,255,0.05) 0%, rgba(188,140,255,0.05) 100%); border: 1px solid rgba(88,166,255,0.2); border-radius: 12px; padding: 24px; margin: 24px 0; }
+        .template-box-header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+        .template-box-header .badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+        .badge-universal { background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+        .badge-text { background: rgba(88,166,255,0.15); color: var(--accent); border: 1px solid rgba(88,166,255,0.3); }
+        .badge-image { background: rgba(188,140,255,0.15); color: var(--purple); border: 1px solid rgba(188,140,255,0.3); }
+        .badge-video { background: rgba(247,120,186,0.15); color: var(--pink); border: 1px solid rgba(247,120,186,0.3); }
+        .badge-voice { background: rgba(57,197,207,0.15); color: var(--cyan); border: 1px solid rgba(57,197,207,0.3); }
+        .badge-data { background: rgba(210,153,34,0.15); color: var(--yellow); border: 1px solid rgba(210,153,34,0.3); }
+        .badge-meta { background: rgba(45,212,191,0.15); color: var(--teal); border: 1px solid rgba(45,212,191,0.3); }
+        .badge-zero { background: rgba(63,185,80,0.15); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+        .badge-detail { background: rgba(219,109,40,0.15); color: var(--orange); border: 1px solid rgba(219,109,40,0.3); }
+        .badge-special { background: rgba(247,120,186,0.15); color: var(--pink); border: 1px solid rgba(247,120,186,0.3); }
+        .template-box-title { font-size: 16px; font-weight: 600; color: var(--text); }
+        .highlight-box { background: rgba(210,153,34,0.08); border: 1px solid rgba(210,153,34,0.2); border-radius: 8px; padding: 16px 20px; margin: 16px 0; font-size: 14px; }
+        .highlight-box strong { color: var(--yellow); }
+        .highlight-box.green { background: rgba(63,185,80,0.06); border-color: rgba(63,185,80,0.2); }
+        .highlight-box.green strong { color: var(--green); }
+        .highlight-box.purple { background: rgba(188,140,255,0.06); border-color: rgba(188,140,255,0.2); }
+        .highlight-box.purple strong { color: var(--purple); }
+        .divider { height: 1px; background: var(--border); margin: 40px 0; }
+        .pill { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; margin: 0 2px; }
+        .pill-green { background: rgba(63,185,80,0.15); color: var(--green); }
+        .pill-yellow { background: rgba(210,153,34,0.15); color: var(--yellow); }
+        .pill-blue { background: rgba(88,166,255,0.15); color: var(--accent); }
+        .pill-purple { background: rgba(188,140,255,0.15); color: var(--purple); }
+        .pill-pink { background: rgba(247,120,186,0.15); color: var(--pink); }
+        .pill-cyan { background: rgba(57,197,207,0.15); color: var(--cyan); }
+        .pill-orange { background: rgba(219,109,40,0.15); color: var(--orange); }
+        .pill-teal { background: rgba(45,212,191,0.15); color: var(--teal); }
+        .pill-red { background: rgba(248,81,73,0.15); color: var(--red); }
+        .flow-diagram { display: flex; align-items: stretch; gap: 0; margin: 24px 0; flex-wrap: wrap; }
+        .flow-step { flex: 1; min-width: 140px; padding: 16px 12px; background: var(--bg-card); border: 1px solid var(--border); text-align: center; position: relative; }
+        .flow-step:first-child { border-radius: 8px 0 0 8px; }
+        .flow-step:last-child { border-radius: 0 8px 8px 0; }
+        .flow-step:not(:last-child) { border-right: none; }
+        .flow-step .step-num { font-size: 11px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
+        .flow-step .step-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+        .flow-step .step-desc { font-size: 11px; color: var(--text-muted); }
+        .scenario-matcher { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 24px 0; }
+        .scenario-matcher h4 { font-size: 15px; color: var(--teal); margin-bottom: 16px; }
+        .scenario-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+        .scenario-row:last-child { border-bottom: none; }
+        .scenario-row .situation { color: var(--text); }
+        .scenario-row .solution { color: var(--accent); }
+        .scenario-row .solution a { color: var(--accent); text-decoration: none; font-weight: 600; }
+        .footer { text-align: center; padding: 40px 24px; border-top: 1px solid var(--border); margin-top: 60px; }
+        .footer p { color: var(--text-muted); font-size: 13px; margin-bottom: 8px; }
+        .footer .sources { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+        .footer .sources a { font-size: 11px; color: var(--text-muted); text-decoration: none; padding: 4px 10px; border: 1px solid var(--border); border-radius: 4px; transition: all 0.2s; }
+        .footer .sources a:hover { color: var(--accent); border-color: var(--accent); }
+        @media (max-width: 600px) { .hero h1 { font-size: 24px; } .section h2 { font-size: 18px; } .code-block pre { font-size: 12px; } .comparison-table { font-size: 12px; } .scenario-row { grid-template-columns: 1fr; } .flow-step { min-width: 120px; } }
+    </style>
+</head>
+<body>
+<div class="hero">
+    <div class="hero-badge">深度研究報告 · 2026年11月<span class="hero-version">v2.1 智能反問優化</span></div>
+    <h1>向AI精簡下達任務的終極指南</h1>
+    <p class="hero-subtitle">從零寫作能力到細節密集型任務 — 全場景覆蓋的AI任務描述框架</p>
+    <div class="hero-meta">
+        <span>覆蓋 Text / Image / Video / Voice 四大模型 · 智能反問策略</span>
+        <span>含 24 個即用模板</span>
+        <span>新增：零寫作能力方案 & 細節密集型方案</span>
+    </div>
+    <div class="hero-whats-new">
+        <div class="hero-whats-new-title">v2.1 更新內容</div>
+        <ul>
+            <li><strong>「零寫作能力」方案</strong> — 讓AI幫你寫提示詞：Meta-Prompt、問答採集器、一句話擴寫</li>
+            <li><strong>細節密集型任務方案</strong> — 結構化清單 + 分層注入 + 迭代式補充，告別冗長描述</li>
+            <li><strong>智能反問優化方案</strong> — 假設+標記、分級反問、預防性補全，解決「允許AI反問」的時間成本問題</li>
+            <li><strong>8種特殊場景</strong> — 多語言、跨模型協作、長期項目、創意發散、合規審查等</li>
+            <li><strong>場景匹配器</strong> — 根據你的情況一鍵找到對應方案</li>
+        </ul>
+    </div>
+</div>
+<div class="container">
+<div class="toc">
+    <div class="toc-title">目錄</div>
+    <ul class="toc-list">
+        <li><a href="#s1"><span class="num">01</span> 為什麼傳統方法失效了</a></li>
+        <li><a href="#s2"><span class="num">02</span> 核心理念：Context Engineering</a></li>
+        <li><a href="#s3"><span class="num">03</span> 精簡任務描述五大原則</a></li>
+        <li><a href="#s4"><span class="num">04</span> 通用任務模板（即貼即用）</a></li>
+        <li><a href="#s5"><span class="num">05</span> 文本大模型專用優化</a></li>
+        <li><a href="#s6"><span class="num">06</span> 圖片生成大模型專用優化</a></li>
+        <li><a href="#s7"><span class="num">07</span> 影片生成大模型專用優化</a></li>
+        <li><a href="#s8"><span class="num">08</span> 語音生成大模型專用優化</a></li>
+        <li><a href="#s9"><span class="num">09</span> 數據分析任務專用優化</a></li>
+        <li><a href="#s10"><span class="num">10</span> 快速參考速查表</a></li>
+        <li><a href="#s11"><span class="num">11</span> 常見誤區與修正</a></li>
+        <li><a href="#s12"><span class="num" style="color:var(--green)">12</span> 零寫作能力方案 <span class="new-tag">NEW</span></a></li>
+        <li><a href="#s13"><span class="num" style="color:var(--green)">13</span> 細節密集型任務方案 <span class="new-tag">NEW</span></a></li>
+        <li><a href="#s14"><span class="num" style="color:var(--green)">14</span> 智能反問優化方案 <span class="new-tag">NEW</span></a></li>
+        <li><a href="#s15"><span class="num" style="color:var(--green)">15</span> 8種特殊場景解決方案 <span class="new-tag">NEW</span></a></li>
+        <li><a href="#s16"><span class="num" style="color:var(--green)">16</span> 場景匹配器 <span class="new-tag">NEW</span></a></li>
+        <li><a href="#s17"><span class="num" style="color:var(--green)">17</span> 方法選擇決策樹 <span class="new-tag">NEW</span></a></li>
+        <li><a href="#s18"><span class="num" style="color:var(--green)">18</span> 附錄：22個模板一覽 <span class="new-tag">NEW</span></a></li>
+    </ul>
+</div>
+<!-- Section 1 -->
+<div class="section" id="s1">
+    <div class="section-header"><span class="section-num">01</span><h2>為什麼傳統方法失效了</h2></div>
+    <p class="section-sub">角色定位法 & 銷售報告角度法的局限性</p>
+    <div class="card-grid">
+        <div class="card"><div class="card-icon">🎭</div><h4 style="color: var(--orange);">角色定位法</h4><p>「你是一個資深分析師…」— 只影響詞彙風格，不影響思考深度。2026年Anthropic刪除Claude Code 80%系統提示詞後評測不降反升。</p></div>
+        <div class="card"><div class="card-icon">📋</div><h4 style="color: var(--orange);">銷售報告角度法</h4><p>用「從銷售角度分析…」— 比角色法好，但仍需花時間構思角度，且容易遺漏關鍵約束。</p></div>
+        <div class="card"><div class="card-icon">📝</div><h4 style="color: var(--orange);">細分拆解法</h4><p>把任務拆成多步驟詳細描述 — 準確但冗長，每次花10-15分鐘，且限制AI自主探索。</p></div>
+    </div>
+    <blockquote><strong>Andrej Karpathy：</strong>「Context engineering is the delicate art and science of filling the context window with just the right information for the next step.」</blockquote>
+</div>
+<div class="divider"></div>
+
+<!-- Section 2 -->
+<div class="section" id="s2">
+    <div class="section-header"><span class="section-num">02</span><h2>核心理念：從 Prompt 到 Context Engineering</h2></div>
+    <p class="section-sub">2025-2026年行業範式轉變</p>
+    <p>Anthropic 2025年9月發布《Effective Context Engineering for AI Agents》，核心理念：<strong>寫、選、壓、隔</strong>。</p>
+    <table class="comparison-table"><thead><tr><th>維度</th><th>Prompt Engineering（舊）</th><th>Context Engineering（新）</th></tr></thead><tbody>
+        <tr><td><strong>核心問題</strong></td><td>怎麼寫這句話讓AI聽懂</td><td>怎麼管理AI能看到的<strong>所有信息</strong></td></tr>
+        <tr><td><strong>失敗原因</strong></td><td>措辭不夠精確</td><td>信息缺失/噪聲過多/順序錯誤</td></tr>
+        <tr><td><strong>用戶時間</strong></td><td>高（每場景單獨調整）</td><td>低（統一框架，模板復用）</td></tr>
+        <tr><td><strong>可復用性</strong></td><td class="highlight-cell">低</td><td>高</td></tr>
+    </tbody></table>
+    <div class="card-grid">
+        <div class="card"><h4 style="color: var(--green);">✍️ 寫</h4><p>極簡啟動 — 先用最小提示測試，再增補</p></div>
+        <div class="card"><h4 style="color: var(--accent);">🎯 選</h4><p>選擇高信號token — 只給最相關的信息</p></div>
+        <div class="card"><h4 style="color: var(--yellow);">📦 壓</h4><p>歷史對話定期摘要壓縮 — 保留關鍵決策</p></div>
+        <div class="card"><h4 style="color: var(--purple);">🧱 隔</h4><p>分離關注點 — XML標籤/子代理分區</p></div>
+    </div>
+</div>
+<div class="divider"></div>
+
+<!-- Section 3 -->
+<div class="section" id="s3">
+    <div class="section-header"><span class="section-num">03</span><h2>精簡任務描述五大原則</h2></div>
+    <table class="comparison-table"><thead><tr><th>#</th><th>原則</th><th>做什麼</th><th>為什麼有效</th></tr></thead><tbody>
+        <tr><td>1</td><td><strong>最小高信號集</strong></td><td>只提供最相關的信息</td><td>上下文是有限資源</td></tr>
+        <tr><td>2</td><td><strong>結構化分區</strong></td><td>用XML標籤/Markdown分區</td><td>模型對結構化信息理解更穩定</td></tr>
+        <tr><td>3</td><td><strong>按需加載</strong></td><td>只給引用標識符，讓AI自行深入</td><td>Just-in-time策略</td></tr>
+        <tr><td>4</td><td><strong>示例代替規則</strong></td><td>提供1-2個期望輸出示例</td><td>示例是「價值千言萬語的圖片」</td></tr>
+        <tr><td>5</td><td><strong>極簡啟動</strong></td><td>先測試再增補</td><td>避免過度規定性工程</td></tr>
+    </tbody></table>
+</div>
+<div class="divider"></div>
+
+<!-- Section 4 -->
+<div class="section" id="s4">
+    <div class="section-header"><span class="section-num">04</span><h2>通用任務模板（即貼即用）</h2></div>
+    <p class="section-sub">適用於所有AI ChatBot / Agent</p>
+    <h3>模板 A：TBOC 極簡框架</h3>
+    <div class="template-box"><div class="template-box-header"><span class="badge badge-universal">通用 · 即貼即用</span><span class="template-box-title">TBOC 框架</span></div>
+    <div class="code-block"><div class="code-block-header"><span><span class="tag">TEMPLATE</span> Task / Background / Output / Constraint</span></div>
+<pre><span class="comment">&lt;task&gt;</span>一句話描述你要AI做什麼。<span class="comment">&lt;/task&gt;</span>
+
+<span class="comment">&lt;background&gt;</span>
+提供必要背景（數據來源、文件路徑）。不超過3行。
+<span class="comment">&lt;/background&gt;</span>
+
+<span class="comment">&lt;output&gt;</span>
+期望格式和範圍。示例：「表格+3條建議，500字內」
+<span class="comment">&lt;/output&gt;</span>
+
+<span class="comment">&lt;constraint&gt;</span>
+必須遵守的限制（可選）。
+<span class="comment">&lt;/constraint&gt;</span></pre></div></div>
+    <h3>模板 B：IRIS 框架（複雜分析）</h3>
+    <div class="template-box"><div class="template-box-header"><span class="badge badge-universal">通用 · 複雜任務</span><span class="template-box-title">IRIS 框架</span></div>
+    <div class="code-block"><div class="code-block-header"><span><span class="tag">TEMPLATE</span> Intent / Reference / Insight / Spec</span></div>
+<pre><span class="comment"># Intent</span> 我要用結果做什麼決策？
+<span class="comment"># Reference</span> 數據/文件在哪？
+<span class="comment"># Insight</span> 我關注哪些維度？
+<span class="comment"># Spec</span> 格式+長度+受眾</pre></div></div>
+    <h3>模板 C：一句話極簡指令</h3>
+    <div class="code-block"><div class="code-block-header"><span><span class="tag">QUICK</span> 一句話公式</span></div>
+<pre><span class="var">[動詞]</span> + <span class="var">[對象]</span> + <span class="highlight">for</span> <span class="var">[目的]</span> + <span class="highlight">as</span> <span class="var">[格式]</span>
+<span class="comment">// 示例：</span>
+<span class="accent">總結</span>報表<span class="highlight">for</span>管理層會議<span class="highlight">as</span>3條要點
+<span class="accent">對比</span>方案A和B<span class="highlight">for</span>技術選型<span class="highlight">as</span>表格+結論</pre></div>
+</div>
+<div class="divider"></div>
+
+<!-- Section 5 -->
+<div class="section" id="s5">
+    <div class="section-header"><span class="section-num">05</span><h2>文本大模型專用優化</h2></div>
+    <p class="section-sub">GPT / Claude / Gemini / DeepSeek</p>
+    <p>不需要告訴AI「你是誰」，只需告訴它<strong>「做什麼、用什麼數據、輸出什麼」</strong>。</p>
+    <div class="template-box"><div class="template-box-header"><span class="badge badge-text">文本模型 · 通用</span><span class="template-box-title">結構化任務模板</span></div>
+    <div class="code-block"><div class="code-block-header"><span><span class="tag">TEMPLATE</span> 適用 GPT / Claude / Gemini / DeepSeek</span></div>
+<pre><span class="comment">&lt;context&gt;</span>[2-3行背景]<span class="comment">&lt;/context&gt;</span>
+<span class="comment">&lt;task&gt;</span>[一句話任務]<span class="comment">&lt;/task&gt;</span>
+<span class="comment">&lt;data&gt;</span>[數據路徑/連結]<span class="comment">&lt;/data&gt;</span>
+<span class="comment">&lt;output_format&gt;</span>[格式+長度+受眾]<span class="comment">&lt;/output_format&gt;</span>
+<span class="comment">&lt;example&gt;</span>[可選：期望輸出示例]<span class="comment">&lt;/example&gt;</span></pre></div></div>
+    <table class="comparison-table"><thead><tr><th>模型</th><th>偏好</th><th>優化建議</th></tr></thead><tbody>
+        <tr><td><span class="pill pill-green">Claude</span></td><td>XML標籤最佳</td><td>用 &lt;tag&gt; 分區</td></tr>
+        <tr><td><span class="pill pill-blue">GPT</span></td><td>指令遵循強</td><td>Markdown標題分區</td></tr>
+        <tr><td><span class="pill pill-purple">Gemini</span></td><td>多模態強</td><td>可附圖片/截圖</td></tr>
+        <tr><td><span class="pill pill-cyan">DeepSeek</span></td><td>中文/推理強</td><td>適合數學/編程</td></tr>
+    </tbody></table>
+</div>
+<div class="divider"></div>
+
+<!-- Section 6 -->
+<div class="section" id="s6">
+    <div class="section-header"><span class="section-num">06</span><h2>圖片生成大模型專用優化</h2></div>
+    <p class="section-sub">Midjourney / Stable Diffusion / DALL·E</p>
+    <div class="template-box"><div class="template-box-header"><span class="badge badge-image">圖片 · 通用</span><span class="template-box-title">黃金公式</span></div>
+    <div class="code-block"><div class="code-block-header"><span><span class="tag">FORMULA</span> Subject + Style + Composition + Lighting + Parameters</span></div>
+<pre><span class="var">[主體]</span> + <span class="accent">[風格]</span> + <span class="highlight">[構圖]</span> + <span class="keyword">[光照]</span> + <span class="string">[參數]</span>
+
+<span class="comment">// Midjourney 實例：</span>
+a serene japanese garden with cherry blossoms,
+<span class="accent">in the style of Studio Ghibli watercolor</span>,
+<span class="highlight">wide-angle establishing shot</span>,
+<span class="keyword">soft morning light, golden hour</span>,
+highly detailed, 8k <span class="string">--ar 16:9 --v 6.0 --s 750</span></pre></div></div>
+    <div class="card-grid">
+        <div class="card"><h4 style="color: var(--purple);">Midjourney</h4><p>英文逗號分隔；參數放末尾</p></div>
+        <div class="card"><h4 style="color: var(--orange);">Stable Diffusion</h4><p>支援權重(詞:1.3)；負面提示詞重要</p></div>
+        <div class="card"><h4 style="color: var(--green);">DALL·E</h4><p>用完整句子；擅長場景理解</p></div>
+    </div>
+</div>
+<div class="divider"></div>
+
+<!-- Section 7 -->
+<div class="section" id="s7">
+    <div class="section-header"><span class="section-num">07</span><h2>影片生成大模型專用優化</h2></div>
+    <p class="section-sub">Sora / Runway / Pika / Kling</p>
+    <p>描述<strong>一個隨時間展開的事件</strong>（a shot, not a scene）。順序很重要。</p>
+    <div class="template-box"><div class="template-box-header"><span class="badge badge-video">影片 · 通用</span><span class="template-box-title">鏡頭描述框架</span></div>
+    <div class="code-block"><div class="code-block-header"><span><span class="tag">FORMULA</span> Camera + Subject + Action + Environment + Style</span></div>
+<pre><span class="highlight">[Camera]</span>, <span class="var">[subject+action]</span>, <span class="accent">[environment]</span>, <span class="keyword">[lighting]</span>, <span class="string">[style]</span>
+
+<span class="comment">// 實例：</span>
+<span class="highlight">Aerial drone shot</span>, <span class="var">dense redwood forest</span>,
+<span class="accent">morning fog fills the valleys</span>,
+<span class="keyword">golden morning light</span>, <span class="string">cinematic, Arri Alexa</span></pre></div></div>
+    <table class="comparison-table"><thead><tr><th>模型</th><th>最敏感提示詞</th><th>示例</th></tr></thead><tbody>
+        <tr><td><span class="pill pill-pink">Sora 2</span></td><td>光照和物理</td><td>realistic physics, cinematic lighting</td></tr>
+        <tr><td><span class="pill pill-blue">Runway</span></td><td>膠片類型</td><td>Kodak Vision3 film, 16mm</td></tr>
+        <tr><td><span class="pill pill-purple">Pika</span></td><td>美學標籤</td><td>dark academia, cyberpunk</td></tr>
+    </tbody></table>
+    <div class="highlight-box"><strong>關鍵：</strong>動作越少越好；加slow motion/smooth/gentle防抖；用medium shot而非close-up。</div>
+</div>
+<div class="divider"></div>
+
+<!-- Section 8 -->
+<div class="section" id="s8">
+    <div class="section-header"><span class="section-num">08</span><h2>語音生成大模型專用優化</h2></div>
+    <p class="section-sub">ElevenLabs / 豆包語音 / 其他TTS</p>
+    <p>你的<strong>文本本身就是提示詞</strong>。標點、排版直接影響節奏和語調。</p>
+    <div class="template-box"><div class="template-box-header"><span class="badge badge-voice">語音 · 通用</span><span class="template-box-title">語音提示詞框架</span></div>
+    <div class="code-block"><div class="code-block-header"><span><span class="tag">FORMULA</span> 文本標記 + 情感指引 + 參數</span></div>
+<pre>句號→完整停頓  逗號→短暫停頓  省略號→拖長音  破折號→轉折  ！→加重
+
+<span class="comment">// ElevenLabs 推薦：</span>
+stability: <span class="highlight">0.35-0.50</span>
+similarity_boost: <span class="highlight">0.80-0.85</span>
+style: <span class="highlight">0.20-0.40</span></pre></div></div>
+</div>
+<div class="divider"></div>
+
+<!-- Section 9 -->
+<div class="section" id="s9">
+    <div class="section-header"><span class="section-num">09</span><h2>數據分析任務專用優化</h2></div>
+    <p class="section-sub">替代「銷售報告角度法」</p>
+    <div class="template-box"><div class="template-box-header"><span class="badge badge-data">數據分析</span><span class="template-box-title">DFOC 框架</span></div>
+    <div class="code-block"><div class="code-block-header"><span><span class="tag">TEMPLATE</span> Data / Focus / Output / Constraint</span></div>
+<pre><span class="comment">&lt;data&gt;</span>[文件路徑+數據結構]<span class="comment">&lt;/data&gt;</span>
+<span class="comment">&lt;focus&gt;</span>我關注的維度（不限制分析方法）<span class="comment">&lt;/focus&gt;</span>
+<span class="comment">&lt;output&gt;</span>[格式]+[受眾]+[決策用途]<span class="comment">&lt;/output&gt;</span></pre></div></div>
+</div>
+<div class="divider"></div>
+
+<!-- Section 10 -->
+<div class="section" id="s10">
+    <div class="section-header"><span class="section-num">10</span><h2>快速參考速查表</h2></div>
+    <table class="comparison-table"><thead><tr><th>模型類型</th><th>核心公式</th><th>長度</th></tr></thead><tbody>
+        <tr><td><span class="pill pill-blue">文本</span></td><td>TBOC: Task/Background/Output/Constraint</td><td>50-150字</td></tr>
+        <tr><td><span class="pill pill-purple">圖片</span></td><td>主體+風格+構圖+光照+參數</td><td>30-80字</td></tr>
+        <tr><td><span class="pill pill-pink">影片</span></td><td>鏡頭+主體動作+環境+光照+風格</td><td>40-100字</td></tr>
+        <tr><td><span class="pill pill-cyan">語音</span></td><td>文本標記+情感指引+參數</td><td>取決文本</td></tr>
+        <tr><td><span class="pill pill-yellow">數據</span></td><td>DFOC: Data/Focus/Output/Constraint</td><td>30-60字</td></tr>
+    </tbody></table>
+</div>
+<div class="divider"></div>
+
+<!-- Section 11 -->
+<div class="section" id="s11">
+    <div class="section-header"><span class="section-num">11</span><h2>常見誤區與修正</h2></div>
+    <table class="comparison-table"><thead><tr><th>#</th><th>誤區</th><th>替代</th></tr></thead><tbody>
+        <tr><td>1</td><td>寫長段角色設定</td><td>直接給任務+輸出格式</td></tr>
+        <tr><td>2</td><td>把所有數據貼進對話</td><td>提供文件路徑</td></tr>
+        <tr><td>3</td><td>過度規定步驟</td><td>給目標和約束</td></tr>
+        <tr><td>4</td><td>寫大量規則文字</td><td>提供1-2個示例</td></tr>
+        <tr><td>5</td><td>用「角度」限制方向</td><td>用focus維度</td></tr>
+        <tr><td>6</td><td>不指定輸出格式</td><td>指定格式+長度+受眾</td></tr>
+    </tbody></table>
+</div>
+<div class="divider"></div>
+
+<!-- Section 12: Zero-Writing-Ability -->
+<div class="section" id="s12">
+    <div class="section-header">
+        <span class="section-num new">12</span>
+        <h2>零寫作能力方案：讓AI幫你寫提示詞</h2>
+    </div>
+    <p class="section-sub">不擅長組織語言、提取重點？這三個方案讓AI反過來幫你生成結構化任務描述</p>
+
+    <div class="highlight-box green">
+        <strong>核心理念：</strong>TBOC等框架要求用戶自己提取關鍵信息並結構化輸入——對語文組織能力強的人很高效，但對不擅長刪減和概要的人是負擔。解決方案是<strong>「Meta-Prompting」</strong>：用一段固定的元提示詞，讓AI先向你提問、收集零散想法，然後自動生成結構化任務描述。你只需<strong>回答問題</strong>，不需<strong>寫提示詞</strong>。
+    </div>
+
+    <h3>方案一：Meta-Prompt（元提示詞）— 讓AI替你組織語言</h3>
+    <p>這是一段<strong>只需貼上一次</strong>的固定指令。貼上後AI切換到「採集模式」，主動提問，收集完信息後自動生成結構化任務描述。</p>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-zero">零寫作 · 核心方案</span>
+            <span class="template-box-title">Meta-Prompt：AI自動生成任務模板</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header">
+                <span><span class="tag">META-PROMPT</span> 貼上後AI自動向你提問</span>
+                <span class="copy-hint">↓ 複製使用</span>
+            </div>
+<pre><span class="comment">// ============ 貼上以下內容到任何AI對話 ============</span>
+
+請扮演「任務描述優化器」。我會用零散語言描述想做的事，
+你的任務是：
+
+1. <span class="highlight">先問我3-5個問題</span>（一次問完），幫你理解：
+   - 我要做什麼？（任務目標）
+   - 我有什麼數據/資料？（背景信息）
+   - 我想要什麼格式和長度的結果？（輸出規格）
+   - 有什麼必須遵守的限制？（約束條件）
+   - 結果給誰看？（受眾）
+
+2. 根據我的回答，<span class="highlight">自動生成結構化任務描述</span>：
+   &lt;task&gt;[一句話任務]&lt;/task&gt;
+   &lt;background&gt;[背景信息]&lt;/background&gt;
+   &lt;data&gt;[數據來源]&lt;/data&gt;
+   &lt;output&gt;[格式+長度+受眾]&lt;/output&gt;
+   &lt;constraint&gt;[限制條件]&lt;/constraint&gt;
+
+3. 生成後問我：「這個描述準確嗎？需要調整哪裡？」
+   根據反饋修改1次，輸出最終版。
+
+<span class="comment">// 現在請開始：問我第一組問題。</span></pre>
+        </div>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-icon">✅</div>
+            <h4 style="color: var(--green);">使用方式</h4>
+            <p>① 複製上面整段<br>② 貼到AI對話<br>③ 回答AI的問題<br>④ 獲得結構化任務描述<br>⑤ 可直接用該描述開新對話執行</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">⏱️</div>
+            <h4 style="color: var(--accent);">時間成本</h4>
+            <p>回答問題：1-2分鐘<br>AI生成描述：10秒<br>總計：<strong>&lt; 3分鐘</strong><br>比自己寫快3-5倍</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🔄</div>
+            <h4 style="color: var(--purple);">復用方式</h4>
+            <p>存為快捷輸入/模板<br>（ChatGPT Custom Instructions、<br>Claude Project等）<br>一次設置，永久使用</p>
+        </div>
+    </div>
+
+    <h3>方案二：問答採集器 — 只需回答填空題</h3>
+    <p>比Meta-Prompt更簡單：預先準備好「填空模板」，在每個括號裡填入零散想法，不需要組織語言。</p>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-zero">零寫作 · 填空式</span>
+            <span class="template-box-title">問答採集器</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header"><span><span class="tag">FILL-IN</span> 在括號裡填入零散想法</span></div>
+<pre><span class="comment">// 複製到AI對話，在每個【】裡填入想法，不用通順</span>
+
+我想讓你幫我：【隨便寫你想做什麼】
+
+相關的資料/數據：【文件路徑/連結/描述】
+
+我希望結果是：【粗略描述期望結果】
+
+結果是給：【誰看的/什麼場景用】
+
+不要做的事：【限制或不希望出現的，沒有就寫「無」】
+
+---
+<span class="comment">// 以上我已零散填寫，請你：</span>
+<span class="comment">// 1. 整理成結構化任務描述</span>
+<span class="comment">// 2. 直接按整理後的描述執行</span></pre>
+        </div>
+    </div>
+
+    <h4>實際使用示例：</h4>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">EXAMPLE</span> 用戶零散填寫</span></div>
+<pre>我想讓你幫我：【看看Q3銷售數據哪個產品賣最好哪個最差】
+
+相關的資料/數據：【/data/q3_sales.csv 有產品名 銷量 單價 地區】
+
+我希望結果是：【表格對比一下 然後給點建議】
+
+結果是給：【週會上給老闆看的】
+
+不要做的事：【不要用太複雜的統計模型 看不懂】
+
+---
+請整理成結構化任務描述並執行。</pre>
+    </div>
+    <p>AI收到後自動整理為：</p>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">AI OUTPUT</span> 自動整理結果</span></div>
+<pre><span class="comment">&lt;task&gt;</span>分析Q3銷售數據，找出銷量最高和最低的產品，提供對比表格和建議。<span class="comment">&lt;/task&gt;</span>
+<span class="comment">&lt;data&gt;</span>/data/q3_sales.csv（產品名稱、銷量、單價、地區）<span class="comment">&lt;/data&gt;</span>
+<span class="comment">&lt;output&gt;</span>對比表格+簡明建議，面向管理層週會，語言簡潔<span class="comment">&lt;/output&gt;</span>
+<span class="comment">&lt;constraint&gt;</span>避免複雜統計模型，用直觀數據對比<span class="comment">&lt;/constraint&gt;</span></pre>
+    </div>
+
+    <h3>方案三：一句話擴寫器 — 只說一句話</h3>
+    <p>連填空都嫌麻煩？只需說<strong>一句話</strong>，AI自動擴展。</p>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-zero">零寫作 · 極簡</span>
+            <span class="template-box-title">一句話擴寫器</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header"><span><span class="tag">ONE-LINER</span> 貼上後只說一句話</span></div>
+<pre><span class="comment">// 貼上以下指令到AI對話：</span>
+
+我會用一句話描述想做的事。
+請你自動擴展為完整的結構化任務描述，包含：
+任務目標、所需信息、輸出格式、約束條件。
+如果信息不足，請用常識合理補充，
+然後直接執行任務。
+
+---
+<span class="comment">// 然後你只需說一句話：</span>
+「分析Q3銷售數據找問題產品」
+「幫我寫一封向客戶道歉的郵件」
+「把技術文檔翻譯成英文給外國團隊」</pre>
+        </div>
+    </div>
+
+    <h3>三種方案對比</h3>
+    <table class="comparison-table">
+        <thead><tr><th>方案</th><th>你需要做什麼</th><th>時間</th><th>準確度</th><th>適合誰</th></tr></thead>
+        <tbody>
+            <tr><td><strong>Meta-Prompt</strong></td><td>回答AI的3-5個問題</td><td>~3分鐘</td><td><span class="pill pill-green">最高</span></td><td>想確保不遺漏要素</td></tr>
+            <tr><td><strong>問答採集器</strong></td><td>在5個括號裡填零散想法</td><td>~1分鐘</td><td><span class="pill pill-blue">高</span></td><td>有想法但不擅組織語言</td></tr>
+            <tr><td><strong>一句話擴寫器</strong></td><td>只說一句話</td><td>~10秒</td><td><span class="pill pill-yellow">中</span></td><td>快速迭代不怕猜錯</td></tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box">
+        <strong>進階技巧：</strong>將Meta-Prompt或問答採集器保存為AI工具的<strong>快捷指令/模板</strong>（如ChatGPT的Custom Instructions、Claude的Project、快捷鍵輸入等），一鍵觸發，無需每次複製貼上。
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Section 13: Detail-Intensive Tasks -->
+<div class="section" id="s13">
+    <div class="section-header">
+        <span class="section-num new">13</span>
+        <h2>細節密集型任務方案</h2>
+    </div>
+    <p class="section-sub">需要精確控制大量細節時，如何避免冗長描述又能確保不遺漏</p>
+
+    <div class="highlight-box purple">
+        <strong>問題本質：</strong>有些任務天生需要大量細節（法律合同審查、技術規格撰寫、品牌規範遵守、多條件產品設計）。此時TBOC的「精簡」反而會遺漏關鍵約束。解決方案不是寫更長的提示詞，而是<strong>改變信息注入方式</strong>——用結構化清單管理細節、用分層注入控制信息流量、用迭代補充避免一次性過載。
+    </div>
+
+    <h3>方案一：結構化清單法 — 用清單替代散文</h3>
+    <p>不要把細節寫成段落，改用<strong>編號清單</strong>。AI對清單的理解效率和遵守率遠高於散文。</p>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-detail">細節密集 · 核心方案</span>
+            <span class="template-box-title">結構化清單模板</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header"><span><span class="tag">TEMPLATE</span> 用清單替代散文</span></div>
+<pre><span class="comment">&lt;task&gt;</span>[一句話任務目標]<span class="comment">&lt;/task&gt;</span>
+
+<span class="comment">&lt;requirements&gt;</span>
+<span class="highlight">必須包含</span>：
+- [要素1：如「含三種價格方案對比」]
+- [要素2：如「每種方案列出優缺點」]
+- [要素3：如「附ROI計算」]
+
+<span class="highlight">必須遵守</span>：
+- [約束1：如「金額用港幣，兩位小數」]
+- [約束2：如「引用2026年稅率」]
+- [約束3：如「不少於2000字」]
+
+<span class="highlight">不能出現</span>：
+- [禁止1：如「不用絕對化用語」]
+- [禁止2：如「不提競品名稱」]
+<span class="comment">&lt;/requirements&gt;</span>
+
+<span class="comment">&lt;reference&gt;</span>[文件路徑/規範文檔]<span class="comment">&lt;/reference&gt;</span>
+<span class="comment">&lt;output&gt;</span>[格式+結構大綱]<span class="comment">&lt;/output&gt;</span></pre>
+        </div>
+    </div>
+
+    <h4>對比示例：法律合同審查</h4>
+    <table class="comparison-table">
+        <thead><tr><th style="width:50%;">❌ 散文式（低效）</th><th style="width:50%;">✅ 清單式（高效）</th></tr></thead>
+        <tbody>
+            <tr><td>「請幫我審查這份合同，注意付款條件是不是合理，還有違約責任條款，看對方承擔的責任夠不夠。知識產權歸屬也要看看，我們公司要保留所有權。保密條款要不少於3年。終止條件要注意提前30天通知。適用法律要是香港法…」（120字散文）</td>
+            <td><code>&lt;task&gt;審查合同&lt;/task&gt;<br>&lt;requirements&gt;<br>必須檢查：<br>- 付款條件合理性<br>- 違約責任是否對等<br>- IP歸屬（我方保留）<br>- 保密期≥3年<br>- 終止需提前30天通知<br>- 適用法律：香港法<br>&lt;/requirements&gt;</code></td></tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box">
+        <strong>為什麼清單有效：</strong>① AI對編號清單遵守率比散文高40%+（Anthropic實測）；② 可快速增刪清單項，不用重寫整段；③ 每個項可獨立驗證是否被執行；④ 填寫時不需要組織語言，只需列要點。
+    </div>
+
+    <h3>方案二：分層注入法 — 不要一次性給所有細節</h3>
+    <p>細節太多全部放在一條提示詞裡會導致<strong>「Lost in the Middle」效應</strong>——模型對中間部分注意力下降。解決方案：分層注入。</p>
+
+    <div class="flow-diagram">
+        <div class="flow-step">
+            <div class="step-num">STEP 1</div>
+            <div class="step-title">核心任務層</div>
+            <div class="step-desc">只給目標+最關鍵3-5個約束</div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">STEP 2</div>
+            <div class="step-title">補充細節層</div>
+            <div class="step-desc">AI開始執行後，按需追加</div>
+        </div>
+        <div class="flow-step">
+            <div class="step-num">STEP 3</div>
+            <div class="step-title">校驗修正層</div>
+            <div class="step-desc">AI完成初稿後，逐項檢查</div>
+        </div>
+    </div>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-detail">細節密集 · 分層</span>
+            <span class="template-box-title">分層注入操作模板</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header"><span><span class="tag">LAYERED</span> 三輪對話完成複雜任務</span></div>
+<pre><span class="comment">// ====== 第一輪：核心層 ======</span>
+&lt;task&gt;撰寫產品白皮書&lt;/task&gt;
+&lt;core_constraints&gt;
+- 產品：AI客服系統
+- 受眾：企業IT決策者
+- 長度：3000-5000字
+- 核心賣點：成本降低60%、7×24服務
+&lt;/core_constraints&gt;
+請先列出大綱，不要開始寫正文。
+
+<span class="comment">// ====== 第二輪：AI給出大綱後 ======</span>
+大綱確認。現在寫正文，補充以下細節：
+&lt;detail_constraints&gt;
+- 第2章加入與3家競品對比表格
+- 第3章加入客戶案例（虛構，標明「示例」）
+- 全文使用正式商業語氣
+- 技術部分加架構圖描述
+&lt;/detail_constraints&gt;
+
+<span class="comment">// ====== 第三輪：AI完成正文後 ======</span>
+請對照以下清單逐項檢查是否包含：
+☐ 成本數據對比
+☐ 7×24服務說明
+☐ 競品對比表格
+☐ 客戶案例
+☐ 技術架構描述
+☐ 結尾CTA
+缺失的請補充。</pre>
+        </div>
+    </div>
+
+    <div class="card-grid">
+        <div class="card">
+            <h4 style="color: var(--green);">為什麼分層有效</h4>
+            <p>① 每輪上下文只含當前階段所需信息<br>② AI先大綱→再細節→再校驗<br>③ 可在第二輪根據大綱調整方向</p>
+        </div>
+        <div class="card">
+            <h4 style="color: var(--accent);">適用場景</h4>
+            <p>• 長文檔撰寫（白皮書/報告）<br>• 多條件產品設計<br>• 複雜法律/合同審查<br>• 品牌規範密集的行銷內容<br>• 多輪校驗的技術文檔</p>
+        </div>
+    </div>
+
+    <h3>方案三：細節採集問答 — 讓AI主動問你遺漏的細節</h3>
+    <p>你不確定需要提供哪些細節？讓AI先看任務，然後<strong>主動告訴你需要什麼</strong>。</p>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-detail">細節密集 · AI輔助</span>
+            <span class="template-box-title">細節採集問答模板</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header"><span><span class="tag">COLLECT</span> 讓AI告訴你需要什麼</span></div>
+<pre><span class="comment">// 貼上這段，然後用一句話描述任務：</span>
+
+我要做：【一句話描述任務】
+
+在開始之前，請你：
+1. 列出完成這個任務<strong>需要我知道的所有細節</strong>
+   （分「必須提供」和「最好提供」兩類）
+2. 對每個細節給出示例值讓我參考
+3. 我會逐一回答，然後你再開始執行</pre>
+        </div>
+    </div>
+
+    <h4>使用示例：</h4>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">EXAMPLE</span> 設計產品頁面</span></div>
+<pre><span class="comment">// 你說：</span>
+我要做：設計一個新產品的著陸頁文案
+
+<span class="comment">// AI回覆：</span>
+完成這個任務，我需要以下信息：
+
+<span class="highlight">必須提供：</span>
+1. 產品名稱和定位 → 示例：「CloudNote — AI驅動筆記應用」
+2. 核心功能（3-5個） → 示例：「自動摘要、跨設備同步」
+3. 目標用戶 → 示例：「知識工作者、學生」
+4. 價格方案 → 示例：「免費+Pro $9.9/月」
+5. CTA → 示例：「立即免費試用」
+
+<span class="highlight">最好提供：</span>
+6. 競品名稱（用於差異化）
+7. 品牌語氣（正式/親切/科技感）
+8. 頁面長度偏好
+
+請逐一回答，或直接說「用示例值」。</pre>
+    </div>
+
+    <div class="highlight-box green">
+        <strong>核心價值：</strong>你不需要知道「應該提供什麼細節」——<strong>AI比你更清楚完成任務需要什麼信息</strong>。讓AI主動問你，比自己想更全面、更快速。
+    </div>
+</div>
+
+<div class="divider"></div>
+
+
+<div class="divider"></div>
+
+<!-- Section 14: Smart Clarification Strategy -->
+<div class="section" id="s14">
+    <div class="section-header">
+        <span class="section-num new">14</span>
+        <h2>智能反問優化方案：平衡準確性與效率</h2>
+    </div>
+    <p class="section-sub">允許AI反問可提高準確度，但增加對答時間——如何讓AI「問得少、問得準、問得有價值」</p>
+
+    <div class="highlight-box" style="background: rgba(248,81,73,0.06); border-color: rgba(248,81,73,0.2);">
+        <strong style="color: var(--red);">問題本質：</strong>「允許AI在資料不足時向你提問」是常見的任務描述指令——它能減少AI因信息缺失而產生錯誤結果的機率，但<strong>代價是每次反問都增加一輪對話</strong>。如果AI頻繁反問，用戶可能需要回答5-10個問題才能得到結果，總時間從30秒膨脹到10分鐘以上。這是<strong>「時間成本換取準確性」</strong>的取捨，在多數場景下並非高效方式。
+    </div>
+
+    <blockquote>
+        <strong>GPT-5 官方提示詞指南（2025）的核心原則：</strong><br>
+        <em>「Never stop or hand back to the user when you encounter uncertainty — research or deduce the most reasonable approach and continue. Do not ask the human to confirm or clarify assumptions, as you can always adjust later — decide what the most reasonable assumption is, proceed with it, and document it for the user's reference.」</em><br><br>
+        <strong>Anthropic Claude Code 團隊（2026.02）的反思：</strong>他們花了3個月才設計好AskUserQuestion工具，核心洞察是——<strong>不是每個環節都該問</strong>，只在plan模式下鼓勵提問，執行階段則讓AI自主決策。模型越強，越不需要頻繁反問。
+    </blockquote>
+
+    <h3>三種策略對比：哪種最適合你的場景</h3>
+
+    <table class="comparison-table">
+        <thead><tr><th>策略</th><th>AI行為</th><th>時間成本</th><th>準確性</th><th>適用場景</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><strong>① 無腦反問</strong><br><span class="pill pill-red">不推薦</span></td>
+                <td>資料不足就停下來問用戶</td>
+                <td><span class="pill pill-red">極高</span><br>5-10輪對話</td>
+                <td><span class="pill pill-green">高</span></td>
+                <td>極少數高風險場景<br>（手術方案、法律判決）</td>
+            </tr>
+            <tr>
+                <td><strong>② 假設+標記</strong><br><span class="pill pill-green">推薦·默認</span></td>
+                <td>用合理假設繼續執行，標記不確定處</td>
+                <td><span class="pill pill-green">極低</span><br>1輪完成</td>
+                <td><span class="pill pill-yellow">中高</span></td>
+                <td><strong>大多數場景</strong><br>（報告/分析/文案/設計）</td>
+            </tr>
+            <tr>
+                <td><strong>③ 分級反問</strong><br><span class="pill pill-blue">推薦·進階</span></td>
+                <td>只在阻塞性問題上反問，其餘用假設</td>
+                <td><span class="pill pill-yellow">低</span><br>1-2輪</td>
+                <td><span class="pill pill-green">高</span></td>
+                <td>中等風險場景<br>（合約審查、技術規格）</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="card-grid">
+        <div class="card" style="border-left: 3px solid var(--green);">
+            <div class="card-icon">🚀</div>
+            <h4 style="color: var(--green);">策略② 假設+標記</h4>
+            <p><strong>核心：</strong>AI用常識填充缺失信息，同時在結果中用 <code>[假設]</code> 標記所有不確定處。用戶只需檢查標記部分，不需逐輪回答問題。</p>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--accent);">
+            <div class="card-icon">🎯</div>
+            <h4 style="color: var(--accent);">策略③ 分級反問</h4>
+            <p><strong>核心：</strong>區分「阻塞性問題」（必須問）和「非阻塞性問題」（用假設）。只問前者，後者用假設+標記處理。</p>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--red);">
+            <div class="card-icon">⚠️</div>
+            <h4 style="color: var(--red);">策略① 無腦反問</h4>
+            <p><strong>核心：</strong>「如果資料不足請問我」——聽起來合理，實際讓AI變成提問機器，用戶時間成本極高。<strong>應避免作為默認策略</strong>。</p>
+        </div>
+    </div>
+
+    <h3>策略② 模板：假設+標記（默認推薦）</h3>
+    <p>在任務描述末尾加入以下指令，讓AI用合理假設繼續而不是停下來問你：</p>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-zero">效率優先 · 默認推薦</span>
+            <span class="template-box-title">假設+標記 指令</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header">
+                <span><span class="tag">ASSUME&FLAG</span> 貼在任務描述末尾</span>
+                <span class="copy-hint">↓ 複製使用</span>
+            </div>
+<pre><span class="comment">// 在任何任務描述末尾加上這段：</span>
+
+<span class="highlight">如果信息不足，不要問我——請用最合理的假設繼續執行。</span>
+在結果中，用 <span class="keyword">【假設】</span> 標記所有你做了假設的地方，
+這樣我可以快速檢查只需確認或修正標記部分。
+
+<span class="comment">// 原理：GPT-5官方推薦策略</span>
+<span class="comment">// 「proceed with assumption, document for reference」</span>
+<span class="comment">// 1輪完成 → 檢查標記 → 修正（如需要）</span>
+<span class="comment">// 平均節省60-80%對話時間</span></pre>
+        </div>
+    </div>
+
+    <h4>實際使用示例：</h4>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">BEFORE vs AFTER</span> 對比效果</span></div>
+<pre><span class="comment">// ❌ 傳統方式（無腦反問）：</span>
+「請幫我分析Q3銷售數據，如果資料不足請問我。」
+→ AI回覆：「請問：1.數據格式是什麼？2.需要哪些維度？3.受眾是誰？
+   4.需要對比哪個季度？5.是否需要預測？6.用什麼圖表類型？」
+→ <span class="highlight">6輪對話，耗時~8分鐘</span>
+
+<span class="comment">// ✅ 假設+標記方式：</span>
+「請幫我分析Q3銷售數據。
+如果信息不足，不要問我——請用最合理的假設繼續執行。
+在結果中用【假設】標記你做了假設的地方。」
+→ AI直接輸出完整分析，標記如：
+   「【假設】受眾為管理層，採用簡潔摘要格式」
+   「【假設】與Q2環比對比」
+   「【假設】使用柱狀圖+餅圖組合」
+→ <span class="highlight">1輪完成，耗時~1分鐘</span>，只需掃一眼標記部分</pre>
+    </div>
+
+    <h3>策略③ 模板：分級反問（進階推薦）</h3>
+    <p>適用於有一定風險的任務（合約、技術規格、財務預測），需要平衡準確性和效率：</p>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-blue" style="background: rgba(88,166,255,0.15); color: var(--accent); border: 1px solid rgba(88,166,255,0.3);">平衡模式 · 進階</span>
+            <span class="template-box-title">分級反問指令</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header"><span><span class="tag">TIERED</span> 只問阻塞性的問題</span></div>
+<pre><span class="comment">// 在任務描述末尾加上這段：</span>
+
+<span class="highlight">信息處理規則：</span>
+<span class="keyword">阻塞性問題</span>（無法合理假設、會導致完全錯誤方向的）：
+  → 最多問我 <span class="highlight">2個</span>，一次問完，每個附帶你建議的選項
+
+<span class="keyword">非阻塞性問題</span>（可以用合理假設填充的）：
+  → 不要問我，用最合理的假設繼續
+  → 在結果中用 <span class="keyword">【假設】</span> 標記
+
+<span class="comment">// 判斷標準：如果不確定會讓結果「方向錯誤」→阻塞</span>
+<span class="comment">//          如果不確定只會讓結果「不夠精確」→非阻塞</span></pre>
+        </div>
+    </div>
+
+    <h4>分級反問使用示例：</h4>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">EXAMPLE</span> 合約審查任務</span></div>
+<pre>任務：審查以下服務合同，確保我方權益。
+
+信息處理規則：
+阻塞性問題：最多問我2個，一次問完，附帶建議選項
+非阻塞性問題：用合理假設繼續，用【假設】標記
+
+<span class="comment">// AI判斷後回覆：</span>
+在開始前，我有2個阻塞性問題：
+1. 適用法律是香港法還是中國內地法？
+   <span class="accent">→ 建議：香港法（根據合同中的仲裁條款推測）</span>
+2. 這是甲方還是乙方合同？
+   <span class="accent">→ 建議：你是乙方（服務接收方）</span>
+
+其餘不確定項我會用合理假設處理並標記。
+
+<span class="comment">// 用戶只需回答這2個問題，其餘AI自行處理</span>
+<span class="comment">// 而非傳統方式的8-10個問題</span></pre>
+    </div>
+
+    <h3>策略選擇指南：什麼時候用哪種</h3>
+
+    <table class="comparison-table">
+        <thead><tr><th>任務類型</th><th>錯誤後果</th><th>推薦策略</th><th>理由</th></tr></thead>
+        <tbody>
+            <tr>
+                <td>日常分析/報告/文案</td>
+                <td><span class="pill pill-green">低</span> 可修正</td>
+                <td><strong>② 假設+標記</strong></td>
+                <td>修正標記比回答10個問題快得多</td>
+            </tr>
+            <tr>
+                <td>合約/法律/財務</td>
+                <td><span class="pill pill-orange">中</span> 有成本</td>
+                <td><strong>③ 分級反問</strong></td>
+                <td>方向性問題必須確認，細節可假設</td>
+            </tr>
+            <tr>
+                <td>技術規格/架構設計</td>
+                <td><span class="pill pill-orange">中</span> 返工成本</td>
+                <td><strong>③ 分級反問</strong></td>
+                <td>關鍵技術選型需確認，實現細節可假設</td>
+            </tr>
+            <tr>
+                <td>醫療/安全/高風險決策</td>
+                <td><span class="pill pill-red">高</span> 不可逆</td>
+                <td><strong>① 無腦反問</strong><br>（唯一推薦場景）</td>
+                <td>準確性優先於一切效率考量</td>
+            </tr>
+            <tr>
+                <td>創意/頭腦風暴/草稿</td>
+                <td><span class="pill pill-green">極低</span></td>
+                <td><strong>② 假設+標記</strong><br>或直接不標記</td>
+                <td>反正會迭代，先有東西看</td>
+            </tr>
+            <tr>
+                <td>翻譯/改寫/格式轉換</td>
+                <td><span class="pill pill-green">低</span></td>
+                <td><strong>② 假設+標記</strong></td>
+                <td>語境假設通常準確，標記即可</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>進階：預防性補全 — 讓AI根本不需要問</h3>
+    <p>最高效的策略不是優化反問方式，而是<strong>從一開始就消除AI需要反問的原因</strong>。方法：在任務描述中用「預設條件塊」覆蓋AI最可能不確定的維度。</p>
+
+    <div class="template-box">
+        <div class="template-box-header">
+            <span class="badge badge-zero">效率最大化 · 預防式</span>
+            <span class="template-box-title">預防性補全模板</span>
+        </div>
+        <div class="code-block">
+            <div class="code-block-header"><span><span class="tag">PREVENT</span> 讓AI沒有需要問的問題</span></div>
+<pre><span class="comment">// 在任務描述中加入這個區塊，覆蓋AI最常問的維度：</span>
+
+<span class="keyword">&lt;defaults&gt;</span>
+受眾：【如：管理層 / 技術團隊 / 客戶】
+格式：【如：表格+摘要 / PPT大綱 / 純文本】
+長度：【如：500字內 / 3頁 / 不限】
+語氣：【如：正式 / 親切 / 技術性】
+對比基準：【如：與Q2環比 / 與去年同期 / 與競品】
+數據假設：【如：缺失值按0處理 / 按平均值 / 排除】
+<span class="keyword">&lt;/defaults&gt;</span>
+
+<span class="comment">// AI看到這個區塊後，這些維度的問題全部消除</span>
+<span class="comment">// 只可能剩餘極少數任務特有的阻塞問題</span>
+<span class="comment">// 配合「假設+標記」指令使用，幾乎零反問</span></pre>
+        </div>
+    </div>
+
+    <div class="highlight-box green">
+        <strong>效率對比（以「分析Q3銷售報告」為例）：</strong>
+        <ul style="margin-top:10px;">
+            <li>❌ 「資料不足請問我」→ <span class="pill pill-red">6-10輪</span> → ~8分鐘</li>
+            <li>⚠️ 「假設+標記」→ <span class="pill pill-yellow">1輪+修正</span> → ~2分鐘</li>
+            <li>✅ 「預設條件塊 + 假設+標記」→ <span class="pill pill-green">1輪完成</span> → ~1分鐘</li>
+        </ul>
+        <strong>最佳實踐：</strong>預設條件塊解決80%的常見不確定性，假設+標記處理剩餘20%，分級反問僅作為中高風險任務的保險機制。
+    </div>
+
+    <h3>與報告其他章節的關係</h3>
+    <table class="comparison-table">
+        <thead><tr><th>已有方案</th><th>與本章的關係</th><th>組合使用建議</th></tr></thead>
+        <tbody>
+            <tr>
+                <td><a href="#s12">§12 Meta-Prompt</a></td>
+                <td>Meta-Prompt讓AI先問後做，屬於「主動採集」模式</td>
+                <td>Meta-Prompt採集後，執行階段改用「假設+標記」</td>
+            </tr>
+            <tr>
+                <td><a href="#s12">§12 問答採集器</a></td>
+                <td>問答採集器是一次性填空，本章是執行中策略</td>
+                <td>採集器提供初始信息，本章控制執行中行為</td>
+            </tr>
+            <tr>
+                <td><a href="#s13">§13 細節採集問答</a></td>
+                <td>細節採問是「開始前問」，本章是「執行中遇缺時」</td>
+                <td>先用細節採問覆蓋已知缺失，執行中用假設+標記</td>
+            </tr>
+            <tr>
+                <td><a href="#s13">§13 分層注入法</a></td>
+                <td>分層注入是多輪策略，本章是單輪效率策略</td>
+                <td>第一輪用假設+標記快速出初稿，第二輪分層精修</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box purple">
+        <strong>一句話總結：</strong>不要告訴AI「資料不足就問我」——告訴AI<strong>「資料不足就用合理假設繼續，並標記你假設了什麼」</strong>。你檢查標記的時間，遠小於逐輪回答問題的時間。只有當錯誤不可逆時（醫療/法律判決/安全），才使用「無腦反問」模式。
+    </div>
+</div>
+
+<!-- Section 15: Special Scenarios -->
+<div class="section" id="s15">
+    <div class="section-header">
+        <span class="section-num new">15</span>
+        <h2>8種特殊場景解決方案</h2>
+    </div>
+    <p class="section-sub">覆蓋原報告未涉及的特定情況</p>
+
+    <h3>場景一：多語言/跨文化內容生成</h3>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">MULTI-LANG</span> 多語言任務模板</span></div>
+<pre><span class="comment">// 不要先寫中文再要求翻譯，直接用目標語言描述</span>
+&lt;task&gt;Write a [內容類型] in [目標語言]&lt;/task&gt;
+&lt;cultural_context&gt;
+- Audience: [目標文化，如「日本企業客戶」]
+- Tone: [語氣，如「敬語、正式商業」]
+- Taboo: [文化禁忌，如「避免直接拒絕」]
+&lt;/cultural_context&gt;
+&lt;output&gt;[格式+字數]&lt;/output&gt;</pre>
+    </div>
+
+    <h3>場景二：跨模型協作任務</h3>
+    <p>用文本模型生成結構化指令，再餵給圖片/影片/語音模型。</p>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">CROSS-MODEL</span> 文本→圖片/影片/語音</span></div>
+<pre><span class="comment">// Step 1: 用文本模型生成目標模型的提示詞</span>
+我要做一個【描述最終目標】。
+請幫我分別生成以下提示詞：
+
+1. <span class="highlight">圖片提示詞</span>（Midjourney）：
+   格式：主體+風格+構圖+光照+參數
+2. <span class="highlight">影片提示詞</span>（Runway/Sora）：
+   格式：鏡頭+主體動作+環境+光照+風格
+3. <span class="highlight">語音腳本</span>（ElevenLabs）：
+   格式：含標點節奏標記的朗讀文本
+
+每個不超過80字，可直接複製貼上。
+
+<span class="comment">// Step 2: 把AI生成的提示詞貼到對應模型</span></pre>
+    </div>
+
+    <h3>場景三：長期項目的持續任務</h3>
+    <p>跨多天/多週項目，需要AI記住進度。</p>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">LONG-TERM</span> 項目記憶模板</span></div>
+<pre><span class="comment">// 每次新對話開頭貼項目狀態摘要（非全部歷史）</span>
+&lt;project&gt;
+項目：[名稱]
+目標：[一句話]
+當前進度：[已完成什麼、做到第幾步]
+上次決策：[最近的關鍵決定]
+待解決：[下一步要做什麼]
+&lt;/project&gt;
+&lt;today_task&gt;今天要做：[具體任務]&lt;/today_task&gt;
+
+<span class="comment">// 每次結束時讓AI生成下次的狀態摘要：</span>
+「請總結本次進度和下次需要的上下文，用上面的格式。」</pre>
+    </div>
+
+    <h3>場景四：創意發散/頭腦風暴</h3>
+    <p>給AI「發散維度」而非「限制方向」。</p>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">CREATIVE</span> 創意發散模板</span></div>
+<pre>&lt;challenge&gt;[問題或場景]&lt;/challenge&gt;
+&lt;diverge_dimensions&gt;
+請從以下5個角度各給1個方案：
+- 最保守的方案
+- 最激進的方案
+- 最省錢的方案
+- 最有技術創新的方案
+- 最反直覺的方案
+&lt;/diverge_dimensions&gt;
+&lt;output&gt;每個方案：1句概念+1句亮點+1句風險&lt;/output&gt;</pre>
+    </div>
+
+    <h3>場景五：合規/審查類任務</h3>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">COMPLIANCE</span> 合規審查模板</span></div>
+<pre>&lt;task&gt;[審查/撰寫目標]&lt;/task&gt;
+&lt;regulations&gt;
+必須符合：
+- [規範1：如「GDPR第X條」]
+- [規範2：如「香港個人資料條例」]
+&lt;/regulations&gt;
+&lt;checklist&gt;
+完成後逐項自檢：
+☐ 符合規範1？→ 具體條文：
+☐ 符合規範2？→ 具體條文：
+&lt;/checklist&gt;
+&lt;output&gt;[格式]+附合規自檢報告&lt;/output&gt;</pre>
+    </div>
+
+    <h3>場景六：迭代優化型任務（初稿→精修→定稿）</h3>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">ITERATIVE</span> 三輪迭代模板</span></div>
+<pre><span class="comment">// Round 1：快速初稿</span>
+&lt;task&gt;[任務]&lt;/task&gt;
+&lt;output&gt;快速初稿，重點是結構完整&lt;/output&gt;
+
+<span class="comment">// Round 2：結構優化</span>
+初稿確認。現在優化：
+- 開頭更有吸引力
+- 每段增加1個數據或案例
+- 刪除重複表述
+
+<span class="comment">// Round 3：語氣精修</span>
+結構確認。最後精修：
+- 語氣調整為：[正式/親切/激勵]
+- 檢查過渡句
+- 確保結尾有CTA</pre>
+    </div>
+
+    <h3>場景七：不熟悉的領域任務</h3>
+    <p>讓AI先教你這個領域需要關注什麼，再定義任務。</p>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">UNKNOWN</span> 未知領域模板</span></div>
+<pre>我需要做【粗略目標】，但我對這個領域不熟悉。
+請你：
+1. 用3句話解釋這個領域的核心要素
+2. 列出做這件事通常需要關注的5個關鍵點
+3. 對每個關鍵點給出「通常的選擇」和「需要注意的坑」
+4. 問我：「基於以上信息，你想怎麼做？」
+我回答後，再幫我生成結構化任務描述並執行。</pre>
+    </div>
+
+    <h3>場景八：多受眾/多視角任務</h3>
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">MULTI-VIEW</span> 多受眾模板</span></div>
+<pre>&lt;task&gt;[核心任務]&lt;/task&gt;
+&lt;data&gt;[數據來源]&lt;/data&gt;
+&lt;audiences&gt;
+請生成以下3個版本：
+1. <span class="highlight">管理層版</span>：1頁，結論+數字+建議，無技術細節
+2. <span class="highlight">技術團隊版</span>：完整數據+方法論+技術實現
+3. <span class="highlight">客戶版</span>：故事化+價值主張+案例，無內部術語
+&lt;/audiences&gt;
+&lt;shared_core&gt;
+三版本共享事實基礎：[核心數據]
+&lt;/shared_core&gt;</pre>
+    </div>
+
+    <div class="highlight-box">
+        <strong>8種場景速查：</strong>
+        <ul style="margin-top:8px;">
+            <li><span class="pill pill-blue">多語言</span> 用目標語言直接描述+文化語境標籤</li>
+            <li><span class="pill pill-purple">跨模型</span> 文本模型先生成各模型提示詞，再分別貼上</li>
+            <li><span class="pill pill-green">長期項目</span> 每次對話開頭貼狀態摘要，結尾讓AI生成下次摘要</li>
+            <li><span class="pill pill-pink">創意發散</span> 給「發散維度」而非「限制方向」</li>
+            <li><span class="pill pill-red">合規審查</span> 規範清單+逐項自檢報告</li>
+            <li><span class="pill pill-yellow">迭代優化</span> 分三輪：初稿→結構→語氣</li>
+            <li><span class="pill pill-cyan">未知領域</span> 讓AI先教你關鍵點，再定義任務</li>
+            <li><span class="pill pill-orange">多受眾</span> 同一數據源，指定3版本各自規格</li>
+        </ul>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Section 16: Scenario Matcher -->
+<div class="section" id="s16">
+    <div class="section-header">
+        <span class="section-num new">16</span>
+        <h2>場景匹配器：找到適合你的方案</h2>
+    </div>
+    <p class="section-sub">根據你的情況，一鍵找到對應解決方案</p>
+
+    <div class="scenario-matcher">
+        <h4>你的情況是什麼？→ 推薦方案</h4>
+        <div class="scenario-row"><div class="situation">我不擅長組織語言、提取重點</div><div class="solution">→ <a href="#s12">§12 Meta-Prompt</a>（讓AI向你提問）</div></div>
+        <div class="scenario-row"><div class="situation">我有想法但寫不出通順的描述</div><div class="solution">→ <a href="#s12">§12 問答採集器</a>（填空即可）</div></div>
+        <div class="scenario-row"><div class="situation">我想最快開始，只說一句話</div><div class="solution">→ <a href="#s12">§12 一句話擴寫器</a></div></div>
+        <div class="scenario-row"><div class="situation">任務需要很多細節，怕遺漏</div><div class="solution">→ <a href="#s13">§13 結構化清單法</a></div></div>
+        <div class="scenario-row"><div class="situation">細節太多，一次寫不完</div><div class="solution">→ <a href="#s13">§13 分層注入法</a>（分三輪）</div></div>
+        <div class="scenario-row"><div class="situation">我不知道該提供哪些細節</div><div class="solution">→ <a href="#s13">§13 細節採集問答</a>（讓AI問你）</div></div>
+        <div class="scenario-row"><div class="situation">不想讓AI頻繁反問拖慢效率</div><div class="solution">→ <a href="#s14">§14 假設+標記</a>（默認推薦）</div></div>
+        <div class="scenario-row"><div class="situation">允許反問但想控制反問次數</div><div class="solution">→ <a href="#s14">§14 分級反問</a>（最多2個）</div></div>
+        <div class="scenario-row"><div class="situation">想讓AI根本不需要問</div><div class="solution">→ <a href="#s14">§14 預防性補全</a></div></div>
+        <div class="scenario-row"><div class="situation">簡單日常任務（總結/翻譯/改寫）</div><div class="solution">→ <a href="#s4">§4 模板C：一句話指令</a></div></div>
+        <div class="scenario-row"><div class="situation">標準分析/報告任務</div><div class="solution">→ <a href="#s4">§4 模板A：TBOC框架</a></div></div>
+        <div class="scenario-row"><div class="situation">數據分析任務</div><div class="solution">→ <a href="#s9">§9 DFOC框架</a></div></div>
+        <div class="scenario-row"><div class="situation">生成圖片</div><div class="solution">→ <a href="#s6">§6 圖片黃金公式</a></div></div>
+        <div class="scenario-row"><div class="situation">生成影片</div><div class="solution">→ <a href="#s7">§7 鏡頭描述框架</a></div></div>
+        <div class="scenario-row"><div class="situation">生成語音</div><div class="solution">→ <a href="#s8">§8 語音標記框架</a></div></div>
+        <div class="scenario-row"><div class="situation">跨多天的長期項目</div><div class="solution">→ <a href="#s15">§15 場景三：項目記憶</a></div></div>
+        <div class="scenario-row"><div class="situation">需要創意/頭腦風暴</div><div class="solution">→ <a href="#s15">§15 場景四：創意發散</a></div></div>
+        <div class="scenario-row"><div class="situation">合規/法規審查</div><div class="solution">→ <a href="#s15">§15 場景五：合規審查</a></div></div>
+        <div class="scenario-row"><div class="situation">面向不同受眾的多版本</div><div class="solution">→ <a href="#s15">§15 場景八：多受眾</a></div></div>
+        <div class="scenario-row"><div class="situation">我不了解這個領域</div><div class="solution">→ <a href="#s15">§15 場景七：未知領域</a></div></div>
+        <div class="scenario-row"><div class="situation">文本→圖片→影片→語音全流程</div><div class="solution">→ <a href="#s15">§15 場景二：跨模型協作</a></div></div>
+        <div class="scenario-row"><div class="situation">高質量內容需多輪打磨</div><div class="solution">→ <a href="#s15">§15 場景六：迭代優化</a></div></div>
+    </div>
+
+    <div class="highlight-box green">
+        <strong>使用建議：</strong>
+        <ol style="margin-top:8px;">
+            <li>在「場景匹配器」中找到你的情況</li>
+            <li>點擊對應方案連結，複製模板</li>
+            <li>貼到AI對話中，按模板提示填寫</li>
+            <li>如果效果不好，嘗試同場景其他方案</li>
+            <li>找到最適合的模板後，<strong>存為快捷輸入</strong>，永久復用</li>
+        </ol>
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Section 17: Decision Tree -->
+<div class="section" id="s17">
+    <div class="section-header">
+        <span class="section-num new">17</span>
+        <h2>方法選擇決策樹</h2>
+    </div>
+    <p class="section-sub">一張圖看清：什麼情況用什麼方法</p>
+
+    <div class="code-block">
+        <div class="code-block-header"><span><span class="tag">DECISION</span> 決策流程</span></div>
+<pre>                     你的任務是什麼？
+                          │
+              ┌───────────┴───────────┐
+              │                       │
+         簡單任務                  複雜任務
+      (總結/翻譯/改寫)         (分析/設計/撰寫/審查)
+              │                       │
+     ┌────────┤              ┌────────┴────────┐
+     │        │              │                 │
+   一句話    有明確         你熟悉            你不熟悉
+   就夠      結構需求       這個領域          這個領域
+     │        │              │                 │
+  <span class="highlight">模板C</span>   <span class="accent">TBOC</span>          你擅長            你不擅長
+  一句話   /IRIS           組織語言           組織語言
+  指令    框架              │                 │
+                    ┌───────┴──┐         <span class="keyword">Meta-Prompt</span>
+                   <span class="accent">TBOC</span>     <span class="keyword">細節</span>      <span class="keyword">問答採集器</span>
+                  /DFOC     密集?       <span class="keyword">一句話擴寫</span>
+                   框架      │
+                      ┌─────┴──────┐
+                      │            │
+                    細節多      細節不確定
+                    但清楚      該給什麼
+                      │            │
+                <span class="keyword">結構化</span>     <span class="keyword">細節採集</span>
+                <span class="keyword">清單法</span>     <span class="keyword">問答法</span>
+                      │            │
+                      └─────┬──────┘
+                            │
+                    還需要分輪？
+                            │
+                     <span class="keyword">分層注入法</span>
+                     (三輪對話)
+
+<span class="comment">// ========== 反問策略子決策 ==========</span>
+              任務中信息可能不足？
+                        │
+              ┌─────────┴─────────┐
+              │                   │
+           高風險              低/中風險
+        (醫療/法律判決)      (報告/分析/文案)
+              │                   │
+        <span class="keyword">① 無腦反問</span>         想消除反問？
+        (唯一推薦場景)            │
+                          ┌──────┴──────┐
+                          │             │
+                        是             否
+                          │             │
+                    <span class="accent">預防性補全</span>    <span class="accent">假設+標記</span>
+                    +假設+標記      (默認推薦)</pre>
+    </div>
+
+    <div class="card-grid">
+        <div class="card" style="border-left: 3px solid var(--green);">
+            <h4 style="color: var(--green);">語文能力強 + 簡單</h4>
+            <p>→ TBOC / 一句話指令<br>時間：10-30秒</p>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--accent);">
+            <h4 style="color: var(--accent);">語文能力強 + 複雜</h4>
+            <p>→ TBOC + 結構化清單<br>或分層注入法<br>時間：1-3分鐘</p>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--yellow);">
+            <h4 style="color: var(--yellow);">語文能力弱 + 簡單</h4>
+            <p>→ 一句話擴寫器<br>或問答採集器<br>時間：10-60秒</p>
+        </div>
+        <div class="card" style="border-left: 3px solid var(--purple);">
+            <h4 style="color: var(--purple);">語文能力弱 + 複雜</h4>
+            <p>→ Meta-Prompt<br>+ 細節採集問答法<br>時間：2-4分鐘</p>
+        </div>
+    </div>
+
+    <div class="highlight-box">
+        <strong>核心升級：</strong>v1.0 解決了「會寫的人怎麼寫更快」；v2.0 解決了<strong>「不會寫的人怎麼辦」</strong>和<strong>「細節多的任務怎麼辦」</strong>。答案一致——<strong>讓AI承擔更多組織和結構化的工作</strong>，你只需提供原始想法和零散信息。
+    </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- Section 18: Appendix -->
+<div class="section" id="s18">
+    <div class="section-header">
+        <span class="section-num new">18</span>
+        <h2>附錄：22個模板一覽（收藏備用）</h2>
+    </div>
+    <p class="section-sub">按使用頻率和難度排序</p>
+
+    <table class="comparison-table">
+        <thead><tr><th>#</th><th>模板名稱</th><th>適用場景</th><th>所需能力</th><th>時間</th><th>章節</th></tr></thead>
+        <tbody>
+            <tr><td>1</td><td><strong>一句話指令</strong></td><td>簡單任務</td><td><span class="pill pill-green">極低</span></td><td>10秒</td><td><a href="#s4">§4</a></td></tr>
+            <tr><td>2</td><td><strong>一句話擴寫器</strong></td><td>簡單任務，不想寫太多</td><td><span class="pill pill-green">極低</span></td><td>15秒</td><td><a href="#s12">§12</a></td></tr>
+            <tr><td>3</td><td><strong>問答採集器</strong></td><td>有想法不擅組織語言</td><td><span class="pill pill-green">極低</span></td><td>1分鐘</td><td><a href="#s12">§12</a></td></tr>
+            <tr><td>4</td><td><strong>TBOC框架</strong></td><td>通用標準任務</td><td><span class="pill pill-yellow">中等</span></td><td>30秒</td><td><a href="#s4">§4</a></td></tr>
+            <tr><td>5</td><td><strong>Meta-Prompt</strong></td><td>不確定需提供什麼</td><td><span class="pill pill-green">極低</span></td><td>3分鐘</td><td><a href="#s12">§12</a></td></tr>
+            <tr><td>6</td><td><strong>DFOC框架</strong></td><td>數據分析</td><td><span class="pill pill-yellow">中等</span></td><td>30秒</td><td><a href="#s9">§9</a></td></tr>
+            <tr><td>7</td><td><strong>IRIS框架</strong></td><td>複雜分析/決策</td><td><span class="pill pill-yellow">中等</span></td><td>1分鐘</td><td><a href="#s4">§4</a></td></tr>
+            <tr><td>8</td><td><strong>結構化清單法</strong></td><td>細節密集型</td><td><span class="pill pill-yellow">中等</span></td><td>2分鐘</td><td><a href="#s13">§13</a></td></tr>
+            <tr><td>9</td><td><strong>分層注入法</strong></td><td>超長/超複雜</td><td><span class="pill pill-orange">中高</span></td><td>5分鐘</td><td><a href="#s13">§13</a></td></tr>
+            <tr><td>10</td><td><strong>細節採集問答</strong></td><td>不知該提供什麼細節</td><td><span class="pill pill-green">極低</span></td><td>2分鐘</td><td><a href="#s13">§13</a></td></tr>
+            <tr><td>11</td><td><strong>文本模型模板</strong></td><td>GPT/Claude/Gemini</td><td><span class="pill pill-yellow">中等</span></td><td>1分鐘</td><td><a href="#s5">§5</a></td></tr>
+            <tr><td>12</td><td><strong>圖片黃金公式</strong></td><td>MJ/SD/DALL·E</td><td><span class="pill pill-yellow">中等</span></td><td>30秒</td><td><a href="#s6">§6</a></td></tr>
+            <tr><td>13</td><td><strong>影片鏡頭框架</strong></td><td>Sora/Runway/Pika</td><td><span class="pill pill-yellow">中等</span></td><td>30秒</td><td><a href="#s7">§7</a></td></tr>
+            <tr><td>14</td><td><strong>語音標記框架</strong></td><td>ElevenLabs等TTS</td><td><span class="pill pill-yellow">中等</span></td><td>取決文本</td><td><a href="#s8">§8</a></td></tr>
+            <tr><td>15</td><td><strong>多語言模板</strong></td><td>跨文化/非中文</td><td><span class="pill pill-yellow">中等</span></td><td>1分鐘</td><td><a href="#s15">§15</a></td></tr>
+            <tr><td>16</td><td><strong>跨模型協作</strong></td><td>文本→圖/影片/語音</td><td><span class="pill pill-green">極低</span></td><td>1分鐘</td><td><a href="#s15">§15</a></td></tr>
+            <tr><td>17</td><td><strong>項目記憶模板</strong></td><td>長期/跨天項目</td><td><span class="pill pill-yellow">中等</span></td><td>1分鐘</td><td><a href="#s15">§15</a></td></tr>
+            <tr><td>18</td><td><strong>創意發散模板</strong></td><td>頭腦風暴</td><td><span class="pill pill-green">極低</span></td><td>30秒</td><td><a href="#s15">§15</a></td></tr>
+            <tr><td>19</td><td><strong>合規審查模板</strong></td><td>法規/標準遵守</td><td><span class="pill pill-orange">中高</span></td><td>3分鐘</td><td><a href="#s15">§15</a></td></tr>
+            <tr><td>20</td><td><strong>迭代優化模板</strong></td><td>多輪打磨</td><td><span class="pill pill-yellow">中等</span></td><td>5分鐘</td><td><a href="#s15">§15</a></td></tr>
+            <tr><td>21</td><td><strong>未知領域模板</strong></td><td>不熟悉的領域</td><td><span class="pill pill-green">極低</span></td><td>3分鐘</td><td><a href="#s15">§15</a></td></tr>
+            <tr><td>22</td><td><strong>多受眾模板</strong></td><td>同一內容多版本</td><td><span class="pill pill-yellow">中等</span></td><td>2分鐘</td><td><a href="#s15">§15</a></td></tr>
+                    <tr><td>23</td><td><strong>假設+標記指令</strong></td><td>替代「資料不足請問我」</td><td><span class="pill pill-green">極低</span></td><td>0秒</td><td><a href="#s14">§14</a></td></tr>
+            <tr><td>24</td><td><strong>分級反問指令</strong></td><td>中高風險任務</td><td><span class="pill pill-yellow">中等</span></td><td>1分鐘</td><td><a href="#s14">§14</a></td></tr>
+            <tr><td>25</td><td><strong>預防性補全模板</strong></td><td>消除反問需求</td><td><span class="pill pill-yellow">中等</span></td><td>1分鐘</td><td><a href="#s14">§14</a></td></tr>
+        </tbody>
+    </table>
+
+    <div class="highlight-box green">
+        <strong>收藏建議：</strong>將此頁面加入書籤。每次有AI任務時，先查閱「場景匹配器」（§16）找到對應模板，複製貼上即可。隨著使用次數增加，最常用的3-5個模板會形成肌肉記憶。
+    </div>
+</div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    <p>本報告 v2.1 基於截至 2026年11月 的公開研究資料與實踐經驗編製</p>
+    <p>核心來源：Anthropic《Effective Context Engineering for AI Agents》(2025.09) · Andrei Karpathy · OpenAI Sora 2 · Midjourney 社區 · AI Video Generation · ElevenLabs v4</p>
+    <div class="sources">
+        <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" target="_blank">Anthropic 原文</a>
+        <a href="https://blog.csdn.net/weixin_66005172/article/details/150335800" target="_blank">GPT-5 提示詞指南</a>
+        <a href="https://zhuanlan.zhihu.com/p/2011597447877649363" target="_blank">Claude Code 經驗</a>
+        <a href="https://blog.csdn.net/x2L5gX/article/details/159149412" target="_blank">Context vs Prompt</a>
+        <a href="https://yunyaniu.blog.csdn.net/article/details/153544846" target="_blank">Anthropic 詳解</a>
+        <a href="https://www.ai-video-generation.com/post/prompt-engineering-guide" target="_blank">影片提示詞</a>
+        <a href="https://blog.csdn.net/piaoxue166/article/details/151864286" target="_blank">Midjourney 公式</a>
+        <a href="https://ai-bot.cn/ai-tutorials-2025100901/" target="_blank">Sora 2 指南</a>
+        <a href="https://baike.baidu.com/item/上下文工程/67621569" target="_blank">上下文工程</a>
+    </div>
+</div>
+
+</body>
+</html>
